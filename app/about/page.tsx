@@ -37,8 +37,14 @@ export default function AboutPage() {
             <h1 style={{ fontSize: "clamp(2.2rem, 4.5vw, 3.8rem)", fontWeight: 800, lineHeight: 1.15, marginBottom: "1.5rem" }}>
               L&apos;histoire et la vision de <span className="g">Camer&apos;Tech Europe.</span>
             </h1>
-            <p className="desc" style={{ fontSize: 18, lineHeight: 1.75, color: "var(--muted)", marginBottom: "2rem" }}>
+            <p className="desc" style={{ fontSize: 18, lineHeight: 1.75, color: "var(--muted)", marginBottom: "1.25rem" }}>
               Camer&apos;Tech Europe est née d&apos;une conviction forte : la diaspora tech camerounaise en Europe regorge de talents d&apos;exception — ingénieurs, chercheurs, architectes cloud, experts data et fondateurs. Pourtant, ces énergies restaient trop souvent isolées. Notre vocation est d&apos;unir ces forces pour créer une communauté solidaire, influente et actrice du changement technologique.
+            </p>
+            <p style={{ fontSize: 14, color: "var(--muted)", marginBottom: "2rem" }}>
+              <strong style={{ color: "var(--text)" }}>CAMERTECH EUROPE</strong> est une association déclarée à but non lucratif (Loi 1901) — RNA <strong style={{ color: "var(--text)" }}>W771023572</strong> · Siège social : 77500 Chelles.{" "}
+              <Link href="/mentions-legales" style={{ color: "var(--green)", textDecoration: "underline", textUnderlineOffset: 3 }}>
+                Consulter les mentions légales
+              </Link>
             </p>
           </div>
 

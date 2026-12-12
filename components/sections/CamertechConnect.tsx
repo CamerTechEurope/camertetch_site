@@ -190,9 +190,21 @@ export default function CamertechConnect({ isHomePreview = false }: { isHomePrev
             <Link
               href="/camertech-connect"
               className="btn btn-p"
-              style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "0.85rem 1.75rem", fontSize: 15 }}
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: 8,
+                padding: "0.85rem 1.5rem",
+                fontSize: 15,
+                whiteSpace: "normal",
+                textAlign: "center",
+                maxWidth: "100%",
+                lineHeight: 1.4,
+              }}
             >
-              Explorer toute l&apos;édition CTC, les intervenants &amp; la galerie photo <ArrowRight size={16} />
+              <span>Explorer toute l&apos;édition CTC, les intervenants &amp; la galerie photo</span>
+              <ArrowRight size={16} style={{ flexShrink: 0 }} />
             </Link>
           </div>
         ) : (

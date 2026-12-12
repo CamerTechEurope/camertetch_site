@@ -46,6 +46,8 @@ export default function Footer() {
               </span>
             </a>
             <p className="f-brand-desc">
+              Association à but non lucratif (Loi 1901) — RNA W771023572 · 77500 Chelles.
+              <br />
               Connecter les talents camerounais de la tech en Europe. Construire un impact durable.
             </p>
             <div className="f-socs">
@@ -147,7 +149,9 @@ export default function Footer() {
           <div>
             <div className="f-col-title">Contact &amp; Échange</div>
             <ul className="f-links">
-              <li><a href="mailto:camertech.europe@gmail.com">camertech.europe@gmail.com</a></li>
+              <li><a href="mailto:contact@camertecheurope.org">contact@camertecheurope.org</a></li>
+              <li><a href="mailto:partenariats@camertecheurope.org">partenariats@camertecheurope.org</a></li>
+              <li><a href="mailto:evenements.camertecheurope@camertecheurope.org">evenements.camertecheurope@camertecheurope.org</a></li>
               <li><a href="https://chat.whatsapp.com/JMfCwBhvTElKcznb1qyH6S?s=cl&p=i&ilr=4&iam=0" target="_blank" rel="noreferrer" style={{ color: "#25D366" }}>Groupe WhatsApp</a></li>
               <li><a href="https://www.linkedin.com/company/camertecheurope/" target="_blank" rel="noreferrer">LinkedIn officiel</a></li>
               <li><a href="https://www.instagram.com/camertecheurope?stkn=MXJ2eGg1M3Znd3BvZg==" target="_blank" rel="noreferrer">Instagram</a></li>
@@ -159,8 +163,15 @@ export default function Footer() {
 
         <div className="f-bottom" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "1rem" }}>
           <div>
-            <span className="f-copy">© 2025 <span className="g">Camer&apos;Tech Europe</span>. Tous droits réservés.</span>
-            <span className="f-copy" style={{ fontStyle: "italic", marginLeft: "1rem" }}>Connecter les talents. Construire l&apos;impact.</span>
+            <span className="f-copy">
+              © 2026 <span className="g">CAMERTECH EUROPE</span> — Association à but non lucratif (Loi 1901) · RNA W771023572.
+            </span>
+          </div>
+          <div style={{ display: "flex", alignItems: "center", gap: "1.25rem", flexWrap: "wrap" }}>
+            <Link href="/mentions-legales" className="f-copy" style={{ textDecoration: "underline", textUnderlineOffset: 4 }}>
+              Mentions légales
+            </Link>
+            <span className="f-copy" style={{ fontStyle: "italic" }}>Connecter les talents. Construire l&apos;impact.</span>
           </div>
         </div>
       </div>

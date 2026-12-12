@@ -260,9 +260,19 @@ export default function Media({ isHomePreview = false }: { isHomePreview?: boole
             <Link
               href="/media"
               className="btn btn-o"
-              style={{ display: "inline-flex", alignItems: "center", gap: 8 }}
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: 8,
+                whiteSpace: "normal",
+                textAlign: "center",
+                maxWidth: "100%",
+                lineHeight: 1.4,
+              }}
             >
-              Consulter toute la médiathèque &amp; les affiches officielles <ArrowRight size={15} />
+              <span>Consulter toute la médiathèque &amp; les affiches officielles</span>
+              <ArrowRight size={15} style={{ flexShrink: 0 }} />
             </Link>
           </div>
         )}

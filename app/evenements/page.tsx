@@ -70,7 +70,7 @@ export default function EvenementsPage() {
           </p>
           <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
             <a
-              href="mailto:camertech.europe@gmail.com?subject=Proposition%20Intervention%20-%20Camer'Tech%20Europe"
+              href="mailto:evenements.camertecheurope@camertecheurope.org?subject=Proposition%20Intervention%20-%20Camer'Tech%20Europe"
               className="btn btn-p"
             >
               Proposer un sujet ou intervenir

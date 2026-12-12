@@ -158,7 +158,7 @@ export default function Partners({ isHomePreview = false }: { isHomePreview?: bo
           <p>Rejoignez nos partenaires et participez à la construction d&apos;un écosystème durable entre l&apos;Europe et le Cameroun.</p>
           <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap", marginTop: "1.25rem" }}>
             <a
-              href="mailto:camertech.europe@gmail.com?subject=Demande%20de%20Partenariat%20-%20Camer'Tech%20Europe"
+              href="mailto:partenariats@camertecheurope.org?subject=Demande%20de%20Partenariat%20-%20Camer'Tech%20Europe"
               className="btn btn-p"
             >
               <Mail size={16} /> Devenir entreprise partenaire
