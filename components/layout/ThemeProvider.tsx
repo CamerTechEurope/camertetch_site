@@ -81,30 +81,12 @@ export default function ThemeProvider({ children }: { children: React.ReactNode 
       const saved = localStorage.getItem("ct-theme") as Theme | null;
       if (saved === "dark" || saved === "light") {
         initial = saved;
-      } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
-        initial = "dark";
       }
     } catch {
       // ignore
     }
     setTheme(initial);
     applyThemeToDOM(initial);
-
-    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-    const handleSystemChange = (e: MediaQueryListEvent) => {
-      try {
-        const saved = localStorage.getItem("ct-theme");
-        if (!saved) {
-          const sysTheme: Theme = e.matches ? "dark" : "light";
-          setTheme(sysTheme);
-          applyThemeToDOM(sysTheme);
-        }
-      } catch {
-        // ignore
-      }
-    };
-    mediaQuery.addEventListener("change", handleSystemChange);
-    return () => mediaQuery.removeEventListener("change", handleSystemChange);
   }, []);
 
   const setThemeMode = useCallback((mode: Theme) => {
@@ -113,19 +95,16 @@ export default function ThemeProvider({ children }: { children: React.ReactNode 
   }, []);
 
   const toggle = useCallback(() => {
-    setTheme((prev) => {
-      let current = prev;
-      if (typeof document !== "undefined") {
-        const domAttr = document.documentElement.getAttribute("data-theme");
-        if (domAttr === "dark" || domAttr === "light") {
-          current = domAttr;
-        }
-      }
-      const next: Theme = current === "dark" ? "light" : "dark";
-      applyThemeToDOM(next);
-      return next;
-    });
-  }, []);
+    const domAttr =
+      typeof document !== "undefined"
+        ? document.documentElement.getAttribute("data-theme")
+        : null;
+    const current: Theme =
+      domAttr === "dark" || domAttr === "light" ? domAttr : theme;
+    const next: Theme = current === "dark" ? "light" : "dark";
+    setTheme(next);
+    applyThemeToDOM(next);
+  }, [theme]);
 
   return (
     <ThemeCtx.Provider value={{ theme: mounted ? theme : "light", setThemeMode, toggle }}>

@@ -102,7 +102,8 @@ export default function Mission({ isHomePreview = false }: MissionProps) {
               className="btn btn-o"
               style={{ display: "inline-flex", alignItems: "center", gap: 8 }}
             >
-              Découvrir l&apos;histoire, nos 6 piliers et notre vision complète <ArrowRight size={15} />
+              <span>Découvrir l&apos;histoire, nos 6 piliers et notre vision complète</span>
+              <ArrowRight size={15} style={{ flexShrink: 0 }} />
             </Link>
           </div>
         )}

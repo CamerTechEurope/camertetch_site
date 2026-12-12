@@ -66,7 +66,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               (function() {
                 try {
                   var saved = localStorage.getItem('ct-theme');
-                  var isDark = saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+                  var isDark = saved === 'dark';
                   var t = isDark ? 'dark' : 'light';
                   document.documentElement.setAttribute('data-theme', t);
                   if (isDark) {

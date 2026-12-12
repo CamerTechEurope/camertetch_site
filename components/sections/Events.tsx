@@ -241,9 +241,19 @@ export default function Events({ isHomePreview = false }: { isHomePreview?: bool
             <Link
               href="/evenements"
               className="btn btn-o"
-              style={{ display: "inline-flex", alignItems: "center", gap: 8 }}
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: 8,
+                whiteSpace: "normal",
+                textAlign: "center",
+                maxWidth: "100%",
+                lineHeight: 1.4,
+              }}
             >
-              Voir le détail complet des événements &amp; s&apos;inscrire <ArrowRight size={15} />
+              <span>Voir le détail complet des événements &amp; s&apos;inscrire</span>
+              <ArrowRight size={15} style={{ flexShrink: 0 }} />
             </Link>
           </div>
         )}

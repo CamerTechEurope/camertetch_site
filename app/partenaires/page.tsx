@@ -86,7 +86,7 @@ export default function PartenairesPage() {
           <div style={{ textAlign: "center", marginTop: "3.5rem" }}>
             <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
               <a
-                href="mailto:camertech.europe@gmail.com?subject=Dossier%20Partenariat%20-%20Camer'Tech%20Europe"
+                href="mailto:partenariats@camertecheurope.org?subject=Dossier%20Partenariat%20-%20Camer'Tech%20Europe"
                 className="btn btn-p"
               >
                 <Mail size={16} /> Demander une plaquette partenariat
