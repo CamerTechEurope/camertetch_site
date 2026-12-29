@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, DM_Sans } from "next/font/google";
 import "./globals.css";
+import "./home.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import Shell from "@/components/layout/Shell";
+import HomeNav from "@/components/home/HomeNav";
+import HomeFooter from "@/components/home/HomeFooter";
 import ThemeProvider from "@/components/layout/ThemeProvider";
 
 const bricolage = Bricolage_Grotesque({
@@ -80,9 +84,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           }}
         />
         <ThemeProvider>
-          <Navbar />
-          <main>{children}</main>
-          <Footer />
+          <Shell nav={<HomeNav />} footer={<HomeFooter />} oldNav={<Navbar />} oldFooter={<Footer />}>{children}</Shell>
         </ThemeProvider>
       </body>
     </html>
