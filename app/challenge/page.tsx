@@ -1,0 +1,50 @@
+import type { Metadata } from "next";
+import Challenge from "@/components/home/Challenge";
+import PixelArch from "@/components/home/PixelArch";
+import { Apostrophe } from "@/components/home/marks";
+import { JOIN_URL, PARTNER_EMAIL, PLACES } from "@/lib/home";
+
+export const metadata: Metadata = {
+  title: "Challenge CamerTech, saison 1",
+  description: "Un hackathon filmé : 20 talents africains, 48 heures, de vrais défis posés par des entreprises. Finale en direct à CamerTech Connect.",
+};
+
+const mail = `mailto:${PARTNER_EMAIL}?subject=${encodeURIComponent("Challenge CamerTech : proposer un défi")}`;
+
+export default function ChallengePage() {
+  return (
+    <div className="hx">
+      <section className="he he-s">
+        <PixelArch className="he-px" />
+        <Apostrophe className="he-apo" />
+        <div className="he-t">
+          <p className="tag">Challenge CamerTech, saison 1</p>
+          <h1>Sous contrainte, l’Afrique invente.</h1>
+          <p>Un hackathon filmé, avec peu de moyens et de vrais défis posés par des entreprises.</p>
+          <div className="row">
+            <a className="b b-y" href={mail}>Proposer un défi</a>
+            <a className="b b-o" href={JOIN_URL} target="_blank" rel="noreferrer">Suivre la saison avec nous</a>
+          </div>
+          <dl className="he-f">
+            <div><dt>talents africains</dt><dd>20</dd></div>
+            <div><dt>heures de création</dt><dd>48</dd></div>
+            <div><dt>épreuves, une finale</dt><dd>3</dd></div>
+          </dl>
+        </div>
+      </section>
+      <div className="wrap"><Challenge /></div>
+      <section className="wrap" aria-labelledby="qp-t">
+        <h2 id="qp-t">Quelle est votre place ?</h2>
+        <div className="pl">
+          {PLACES.map((p) => <div key={p.title} className={`pc pc-s pc-${p.tone}`}><h3>{p.title}</h3><p>{p.text}</p><b>Votre gain : {p.gain.charAt(0).toLowerCase() + p.gain.slice(1)}</b></div>)}
+        </div>
+      </section>
+      <section className="wrap" aria-labelledby="fin-t">
+        <div className="end">
+          <div><h2 id="fin-t">Quel défi voulez-vous leur confier ?</h2><p>Un premier échange suffit. Nous préparons le défi avec vous.</p></div>
+          <a className="b b-d" href={mail}>{PARTNER_EMAIL}</a>
+        </div>
+      </section>
+    </div>
+  );
+}

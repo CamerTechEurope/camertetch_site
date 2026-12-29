@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { FACES } from "@/lib/home";
 import { useDrag, useFrame } from "./hooks";
 
-/** Bandeau courbe : on le fait tourner au doigt ou à la souris, il avance seul sinon. */
+/** Bandeau courbe : on le fait tourner au doigt ou à la souris, il avance seul sinon. */
 export default function ArcBand() {
   const box = useRef<HTMLDivElement>(null), off = useRef(0), vel = useRef(0), pause = useRef(false);
   const [paused, setPaused] = useState(false);
@@ -12,7 +12,7 @@ export default function ArcBand() {
   useFrame(box, () => {
     const el = box.current!, items = [...el.querySelectorAll<HTMLElement>(".arc-i")], n = items.length;
     return (_, dt) => {
-      const w = el.clientWidth, card = items[0].offsetWidth, R = card * 5.2, step = (card * 1.09) / R, turn = step * n;
+      const w = el.clientWidth, card = items[0].offsetWidth, R = card * 4.1, step = (card * 1.09) / R, turn = step * n;
       if (!el.dataset.drag) {
         off.current += vel.current;
         vel.current *= 0.94;
@@ -36,8 +36,8 @@ export default function ArcBand() {
           <div className="arc-i" key={f}><Image src={`/images/faces/${f}.jpg`} alt="" width={320} height={400} draggable={false} loading={i < 8 ? "eager" : "lazy"} /></div>
         ))}
       </div>
-      <button type="button" className="arc-p" aria-pressed={paused} onPointerDown={(e) => e.stopPropagation()} onClick={() => { pause.current = !paused; setPaused(!paused); }}>
-        {paused ? "Relancer" : "Mettre en pause"}
+      <button type="button" className="arc-p" data-on={paused} aria-label={paused ? "Relancer le défilement des photos" : "Mettre en pause le défilement des photos"} onPointerDown={(e) => e.stopPropagation()} onClick={() => { pause.current = !paused; setPaused(!paused); }}>
+        {paused ? "Lecture" : "Pause"}
       </button>
     </div>
   );

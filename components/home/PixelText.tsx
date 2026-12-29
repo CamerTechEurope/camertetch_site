@@ -43,7 +43,7 @@ export default function PixelText({ lines, ink, dust, className }: { lines: read
         const dx = p.x - mx, dy = p.y - my, r = Math.hypot(dx, dy), f = Math.max(0, 1 - r / (w * 0.22));
         const k = p.on ? 1 : 0.35 + 0.65 * Math.abs(Math.sin(t / 1600 + p.n * 40));
         const s = (g - 1) * (p.on ? 1 - f * 0.45 : k * 0.9);
-        x.fillStyle = p.on ? ink : dust;
+        x.fillStyle = p.on ? ink : dust;
         x.fillRect(p.x + (dx / (r || 1)) * f * g * 3 + (g - s) / 2, p.y + (dy / (r || 1)) * f * g * 3 + (g - s) / 2, s, s);
       }
     };

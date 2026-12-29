@@ -8,14 +8,14 @@ const SOCIAL = [
   ["TikTok", "https://www.tiktok.com/@camertech_europe1"],
 ];
 
-/** Pied de page : dernier appel, liens utiles, et le nom en fenêtre sur la communauté (idée reprise de Cut Short, licence MIT). */
+/** Pied de page : dernier appel, liens utiles, et le nom en fenêtre sur la communauté (idée reprise de Cut Short, licence MIT). */
 export default function HomeFooter() {
   return (
     <footer className="hx hf">
       <div className="hf-top">
         <div>
           <h2>Il reste une place pour vous.</h2>
-          <p>Étudiant, ingénieur, entrepreneur ou simplement curieux de la tech : entrez, on vous présente.</p>
+          <p>Étudiant, ingénieur, entrepreneur ou simplement curieux de la tech : entrez, on vous présente.</p>
           <a className="b b-y" href={JOIN_URL} target="_blank" rel="noreferrer">Rejoindre la communauté</a>
         </div>
         <div className="hf-c">
@@ -38,7 +38,7 @@ export default function HomeFooter() {
         <Apostrophe />
         <span />
       </div>
-      <div className="hf-b"><span>Camer&apos;Tech Europe, association loi 1901</span><Link href="/mentions-legales">Mentions légales</Link></div>
+      <div className="hf-b"><span>Camer’Tech Europe, association loi 1901</span><Link href="/mentions-legales">Mentions légales</Link></div>
     </footer>
   );
 }

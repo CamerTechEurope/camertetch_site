@@ -4,7 +4,7 @@ import { fit, noise, useFrame } from "./hooks";
 
 type Cell = { x: number; y: number; r: number; s: number; b: number };
 
-/** L'arche du logo, en anneaux de pixels parcourus d'impulsions. Réagit au curseur. */
+/** L’arche du logo, en anneaux de pixels parcourus d’impulsions. Réagit au curseur. */
 export default function PixelArch({ className }: { className?: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useFrame(ref, () => {
@@ -14,15 +14,18 @@ export default function PixelArch({ className }: { className?: string }) {
       ({ x, w, h } = fit(c));
       g = w < 700 ? 11 : 15;
       cells = [];
-      const cx = w / 2, spring = h * 1.02, inner = w < 700 ? w * 0.47 : Math.min(w * 0.35, 560), n = 3;
+      const cx = w / 2, spring = h * 1.02, n = 3;
+      // L’arche s’ouvre autour du texte : aucun pixel derrière les mots.
+      const box = c.getBoundingClientRect(), txt = c.parentElement?.querySelector(".he-t")?.getBoundingClientRect();
+      const inner = Math.max(txt ? txt.width / 2 + 28 : w * 0.3, 120), tall = txt ? (spring - (txt.top - box.top) + 26) / inner : 1;
       for (let j = 0; j * g < h; j++) for (let i = 0; i * g < w; i++) {
-        const px = i * g + g / 2, py = j * g + g / 2, dx = px - cx, dy = spring - py;
+        const px = i * g + g / 2, py = j * g + g / 2, dx = px - cx, dy = (spring - py) / tall;
         const d = dy > 0 ? Math.pow(Math.pow(Math.abs(dx), n) + Math.pow(dy, n), 1 / n) : Math.abs(dx);
         const k = (d - inner) / (g * 2);
         if (k < 0) continue;
         const r = Math.floor(k);
         if (k - r > 0.5) continue;
-        const a = dy > 0 ? (Math.PI - Math.atan2(dy, dx)) * d : dx < 0 ? dy : Math.PI * d - dy;
+        const a = dy > 0 ? (Math.PI - Math.atan2(dy, dx)) * d : dx < 0 ? dy : Math.PI * d - dy;
         cells.push({ x: i * g, y: j * g, r, s: a, b: 0.1 + noise(i, j) * 0.16 });
       }
     };

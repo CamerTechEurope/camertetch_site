@@ -1,5 +1,4 @@
 "use client";
-import Link from "next/link";
 import { useRef, useState } from "react";
 import { ETAPES } from "@/lib/home";
 
@@ -10,14 +9,10 @@ export default function Challenge() {
   const go = (n: number) => { const k = (n + ETAPES.length) % ETAPES.length; set(k); (tabs.current?.children[k] as HTMLElement)?.focus(); };
   const e = ETAPES[i];
   return (
-    <section className="ch" id="challenge" aria-labelledby="ch-t">
+    <section className="ch" aria-labelledby="ch-t">
       <div className="ch-l">
-        <p className="tag">Challenge CamerTech, saison 1</p>
-        <h2 id="ch-t">Sous contrainte, l&apos;Afrique invente.</h2>
-        <p>Un hackathon filmé : 20 talents africains, 48 heures, peu de moyens et de vrais défis posés par des entreprises.</p>
-        <div className="row">
-          <Link className="b b-y" href="/partenaires">Proposer un défi</Link>
-        </div>
+        <h2 id="ch-t">Trois jours, puis la scène</h2>
+        <p>À chaque étape, une équipe quitte l’aventure. Choisissez un moment pour voir ce qui s’y joue.</p>
       </div>
       <div className="ch-r">
         <div className="ch-tabs" role="tablist" aria-label="Les temps du Challenge" ref={tabs} onKeyDown={(k) => { if (k.key === "ArrowRight") go(i + 1); if (k.key === "ArrowLeft") go(i - 1); }}>

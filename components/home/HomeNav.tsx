@@ -16,7 +16,7 @@ export default function HomeNav() {
     <header className="hx hn" data-open={open}>
       <a className="skip" href="#contenu">Aller au contenu</a>
       <div className="hn-in">
-        <Link href="/" className="hn-logo" aria-label="Camer'Tech Europe, accueil"><Image src="/images/logo/logo.png" alt="" width={88} height={52} preload /></Link>
+        <Link href="/" className="hn-logo" aria-label="Camer’Tech Europe, accueil"><Image src="/images/logo/logo.png" alt="" width={88} height={52} preload /></Link>
         <nav aria-label="Navigation principale" id="menu">
           {NAV.map((n) => <Link key={n.href} href={n.href} onClick={() => setOpen(false)}>{n.label}</Link>)}
         </nav>
