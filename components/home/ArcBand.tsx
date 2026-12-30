@@ -10,14 +10,14 @@ import { reduced, useDrag, useFrame } from "./hooks";
  */
 const PAS = Math.PI / 5, LIMITE = 2.32;
 
-export default function ArcBand({ affiches }: { affiches?: { src: string; nom: string; ouvre: () => void }[] }) {
+export default function ArcBand({ affiches }: { affiches?: { src: string; nom: string; r: number; ouvre: () => void }[] }) {
   const box = useRef<HTMLDivElement>(null), off = useRef(0), vel = useRef(0), draw = useRef<((t: number, dt: number) => void) | null>(null), rayon = useRef(200);
   useDrag(box, (dx) => { const d = dx / (rayon.current * 1.25); off.current += d; vel.current = reduced() ? 0 : d; if (reduced()) draw.current?.(0, 0); });
   useFrame(box, () => {
     const el = box.current!, items = [...el.querySelectorAll<HTMLElement>(".arc-i")], turn = items.length * PAS, souris = window.matchMedia("(hover: hover)").matches;
     let cle = 0;
     return (draw.current = (_, dt) => {
-      const w = el.clientWidth, h = el.clientHeight, R = Math.min(w * (w < 640 ? (affiches ? 0.43 : 0.325) : 0.2), h * (innerHeight < 560 && w >= 640 ? 0.52 : 0.86));
+      const w = el.clientWidth, h = el.clientHeight, R = Math.min(w * (w < 640 ? (affiches ? 0.4 : 0.325) : 0.2), h * (innerHeight < 560 && w >= 640 ? 0.52 : 0.86));
       if (R !== cle) { cle = R; rayon.current = R; el.style.setProperty("--cw", `${R * 0.565}px`); el.style.perspective = `${R * 2.36}px`; }
       if (!el.dataset.drag) {
         off.current += vel.current;
@@ -43,7 +43,7 @@ export default function ArcBand({ affiches }: { affiches?: { src: string; nom: s
       <div className="arc-t" aria-hidden="true">
         {affiches
           ? affiches.map((a) => (
-              <button type="button" tabIndex={-1} className="arc-i" key={a.src} title={a.nom} onClick={a.ouvre}><Image src={a.src} alt="" width={640} height={800} sizes="(max-width: 640px) 45vw, 480px" draggable={false} loading="eager" /></button>
+              <button type="button" tabIndex={-1} className="arc-i" key={a.src} title={a.nom} style={{ "--r": a.r } as React.CSSProperties} onClick={a.ouvre}><Image src={a.src} alt="" width={640} height={800} sizes="(max-width: 640px) 45vw, 480px" draggable={false} loading="eager" /></button>
             ))
           : FACES.map((f) => (
               <div className="arc-i" key={f}><Image src={`/images/${f}.jpg`} alt="" width={640} height={800} sizes="(max-width: 640px) 45vw, 480px" draggable={false} loading="eager" /></div>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import LogoConnect from "@/components/home/LogoConnect";
 import { INVITES } from "@/lib/contenu";
 
 export const metadata: Metadata = {
@@ -13,14 +14,10 @@ const CHIFFRES = [["300+", "participants"], ["100+", "à Paris"], ["200+", "en l
 export default function Page() {
   return (
     <div className="hx">
-      <section className="cx1">
-        <Image src="/images/connect/04.jpg" alt="La communauté réunie à la fin de la première édition" fill sizes="100vw" preload />
-        <div>
-          <h1><Image src="/brand/connect-1-clair.svg" alt="Camer’Tech Connect, première édition" width={548} height={270} preload /></h1>
-          <p>« La diaspora camerounaise dans la tech : opportunités, parcours et impact »</p>
-          <p><b>28 mars 2026, Paris</b></p>
-        </div>
-      </section>
+      <div className="ouv">
+        <section className="ban ch-cadre ban-f" data-trame><Image src="/images/connect/04.jpg" alt="" fill sizes="100vw" preload /><h1><LogoConnect edition={1} /></h1></section>
+        <div className="inf"><h2>28 mars 2026</h2><p>À Paris et en ligne</p></div>
+      </div>
       <dl className="fi cx1-f">{CHIFFRES.map(([n, l]) => <div key={l}><dt>{l}</dt><dd>{n}</dd></div>)}</dl>
       <section className="wrap" aria-labelledby="iv-t">
         <h2 id="iv-t">Les intervenants</h2>

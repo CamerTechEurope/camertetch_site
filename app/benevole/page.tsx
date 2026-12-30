@@ -19,7 +19,7 @@ const MISSIONS: { i: Icone; t: string; x: string }[] = [
 export default function Page() {
   return (
     <div className="hx">
-      <Banniere motif="tissage" titre="Devenez bénévole."
+      <Banniere motif="tissage" titre="Devenez bénévole"
         actions={<a className="b b-y" href={BENEVOLE_URL}>Proposer mon aide</a>} />
       <section className="wrap" aria-labelledby="mi-t">
         <h2 id="mi-t">Où vous pouvez aider</h2>

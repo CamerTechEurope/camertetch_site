@@ -20,7 +20,7 @@ export const VITRINE: Sujet[] = [
     cartes: [{ ton: "r", pixels: "72H", texte: "de création" }, { ton: "y", gros: "Mars", texte: "2027" }],
   },
   {
-    nom: "Les masterclass", logo: "/brand/masterclass.jpg", titre: "Un expert vous transmet son métier.", ligne: "Au moins une masterclass par mois, en ligne.", lien: "Voir la prochaine masterclass", href: "/masterclass",
+    nom: "Les masterclass", logo: "/brand/masterclass.png", titre: "Un expert vous transmet son métier.", ligne: "Au moins une masterclass par mois, en ligne.", lien: "Voir la prochaine masterclass", href: "/masterclass",
     photos: [{ src: "vie/afterwork-groupe", pos: "50% 60%" }, { src: "vie/bts-groupe" }, { src: "faces/groupe-3", pos: "50% 40%" }],
     cartes: [{ ton: "g", gros: "1 / mois", texte: "au minimum" }, { ton: "y", gros: "16", texte: "en 2026" }],
   },

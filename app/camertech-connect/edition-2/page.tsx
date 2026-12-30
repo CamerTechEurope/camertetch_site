@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
-import Apostrophe from "@/components/home/Apostrophe";
 import Compte from "@/components/home/Compte";
+import LogoConnect from "@/components/home/LogoConnect";
 import Mosaic from "@/components/home/Mosaic";
 import { Pix } from "@/components/home/marks";
 import { BILLET_URL, NJANGGO_URL, PARTNER_EMAIL } from "@/lib/home";
@@ -23,28 +22,22 @@ const PLAN = `https://www.google.com/maps/search/?api=1&query=${encodeURICompone
 export default function Page() {
   return (
     <div className="hx">
-      <section className="cx2" data-mosaique>
-        <Mosaic motif="cameroun" />
-        <Apostrophe className="ban-apo" />
-        <div className="cx2-t">
-          <Compte />
-          <h1 data-calme><Image src="/brand/connect-2-clair.svg" alt="Camer’Tech Connect, deuxième édition" width={548} height={270} preload /></h1>
-          <p data-calme><b>Samedi 17 avril 2027</b><br />Maison de la Chimie, Paris</p>
-          <div className="row" data-calme><a className="b b-y" href="#billetterie">Billetterie</a><a className="b b-o" href={`mailto:${PARTNER_EMAIL}?subject=${encodeURIComponent("Exposer à CamerTech Connect")}`}>Exposer</a></div>
-        </div>
-      </section>
-      <section className="wrap" id="billetterie" aria-labelledby="bi-t">
-        <div className="end bil-t">
-          <h2 id="bi-t">Billetterie</h2>
-          <p>Samedi 17 avril 2027, Maison de la Chimie, Paris.</p>
-          <a className="b b-d" href={BILLET_URL}>Réserver mon billet</a>
-          <a className="go" href={NJANGGO_URL} target="_blank" rel="noreferrer">Billetterie avec notre partenaire Njanggo</a>
-        </div>
-      </section>
+      <div className="ouv">
+        <section className="ban ch-cadre" data-mosaique><Mosaic motif="signal" /><h1><LogoConnect edition={2} /></h1></section>
+        <div className="inf"><h2>17 avril 2027</h2><p>Samedi, à la Maison de la Chimie, Paris</p><Compte /></div>
+        <div className="ouv-a"><a className="b b-y" href={BILLET_URL}>Réserver mon billet</a><a className="b b-c" href={`mailto:${PARTNER_EMAIL}?subject=${encodeURIComponent("Exposer à CamerTech Connect")}`}>Exposer</a></div>
+      </div>
       <section className="wrap" aria-labelledby="jo-t">
         <h2 id="jo-t">Une journée, trois temps forts</h2>
         <div className="tps">{JOUR.map((p) => <div key={p.t} className={`pc-${p.c}`} data-trame><Pix i={p.i} /><h3>{p.t}</h3><p>{p.x}</p></div>)}</div>
         <p className="suite"><Link className="go" href="/challenge">Comprendre le Challenge</Link></p>
+      </section>
+      <section className="wrap" id="billetterie" aria-labelledby="bi-t">
+        <div className="end bil-t">
+          <h2 id="bi-t">Billetterie</h2>
+          <a className="b b-d" href={BILLET_URL}>Réserver mon billet</a>
+          <a className="go" href={NJANGGO_URL} target="_blank" rel="noreferrer">Billetterie avec notre partenaire Njanggo</a>
+        </div>
       </section>
       <section className="wrap" aria-labelledby="li-t">
         <div className="end">

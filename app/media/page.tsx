@@ -23,8 +23,8 @@ const PHOTOS = ["04", "02", "06", "03", "public", "intervention"];
 export default function Page() {
   return (
     <div className="hx">
-      <Banniere motif="binaire" titre="Presse et kit images"
-        actions={<><a className="b b-y" href="#kit">Télécharger le kit</a><a className="b b-o" href={TIKTOK} target="_blank" rel="noreferrer">Nos directs</a></>} />
+      <Banniere titre="Presse et kit images"
+        actions={<><a className="b b-y" href="#kit">Télécharger le kit</a><a className="b b-c" href={TIKTOK} target="_blank" rel="noreferrer">Nos directs</a></>} />
       <section className="wrap" id="presse" aria-labelledby="ps-t">
         <h2 id="ps-t">Ils parlent de nous</h2>
         <div className="prs">

@@ -36,6 +36,15 @@ export const VISAGES = [
   { id: "duplex", nom: "Duplex Kamgang", role: "Masterclass" },
 ];
 
+/** Photos de groupe glissées entre les portraits du ruban. */
+export const GROUPES = [
+  { src: "connect/04", nom: "Première édition de Connect", role: "Paris, mars 2026", pos: "42% 50%" },
+  { src: "vie/match", nom: "Match N’damba 2.0", role: "Mars 2026", pos: "52% 40%" },
+  { src: "vie/afterwork-groupe", nom: "Afterwork", role: "Région parisienne", pos: "60% 60%" },
+  { src: "vie/vivatech", nom: "VivaTech", role: "Paris", pos: "45% 50%" },
+  { src: "connect/02", nom: "Remise des attestations", role: "Paris, mars 2026", pos: "48% 60%" },
+];
+
 export const INVITES = [
   { id: "abanda", nom: "Armand Claude Abanda", role: "Chaire UNESCO, IAI Cameroun" },
   { id: "etoundi", nom: "Richard-Nadine Etoundi", role: "Programmes talents, Groupe Orange" },

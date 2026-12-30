@@ -1,24 +1,20 @@
+import Image from "next/image";
 import type { ReactNode } from "react";
 import Apostrophe from "./Apostrophe";
 import Mosaic, { type Motif } from "./Mosaic";
 
-/**
- * Ouverture commune : un bloc vert court pour le titre, puis la scène (photos, affiches, chiffres) sur fond blanc.
- * `plein` cale l’ensemble sur la hauteur du premier écran.
- */
-export default function Banniere({ motif, titre, texte, actions, avant, children, className = "", plein, vert }: { vert?: boolean; motif?: Motif; titre: string; texte?: ReactNode; actions?: ReactNode; avant?: ReactNode; children?: ReactNode; className?: string; plein?: boolean }) {
+/** Ouverture commune : un cadre vert rectangulaire pour le titre seul ; tout le reste (boutons, chiffres) se pose dessous, sur le fond blanc. */
+export default function Banniere({ motif, titre, texte, photo, pos, actions, children }: { motif?: Motif; titre: ReactNode; texte?: ReactNode; photo?: string; pos?: string; actions?: ReactNode; children?: ReactNode }) {
   return (
-    <div className={`ouv ${plein ? "ouv-p" : ""} ${className}`}>
-      <section className={vert ? "ban" : "ban ban-c"} data-mosaique>
-        {motif && <Mosaic motif={motif} ton={vert ? "vert" : "clair"} />}
+    <div className="ouv">
+      <section className={photo ? "ban ban-f ban-ph" : "ban"} {...(motif ? { "data-mosaique": true } : { "data-trame": true })}>
+        {photo && <Image src={photo} alt="" fill sizes="100vw" preload style={{ objectPosition: pos }} />}
+        {motif && <Mosaic motif={motif} ton="vert" />}
         <Apostrophe className="ban-apo" />
-        <div className="ban-t">
-          {avant}
-          <h1 data-calme>{titre}</h1>
-          {texte && <p data-calme>{texte}</p>}
-          {actions && <div className="row" data-calme>{actions}</div>}
-        </div>
+        <h1 data-calme>{titre}</h1>
       </section>
+      {texte && <p className="ouv-x">{texte}</p>}
+      {actions && <div className="ouv-a">{actions}</div>}
       {children && <div className="ouv-s">{children}</div>}
     </div>
   );

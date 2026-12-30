@@ -20,19 +20,22 @@ export default function Masterclass() {
   const dlg = useRef<HTMLDialogElement>(null);
   const [fiche, setFiche] = useState<number | null>(null), [filtre, setFiltre] = useState<Domaine | null>(null);
   useEffect(() => { if (fiche !== null && !dlg.current!.open) dlg.current!.showModal(); }, [fiche]);
-  const affiches = RONDE.map((i) => ({ src: `/images/masterclass/${MASTERCLASS[i].id}.jpg`, nom: `${MASTERCLASS[i].theme}, avec ${MASTERCLASS[i].nom}`, ouvre: () => setFiche(i) }));
+  const affiches = RONDE.map((i) => ({ src: `/images/masterclass/${MASTERCLASS[i].id}.jpg`, nom: `${MASTERCLASS[i].theme}, avec ${MASTERCLASS[i].nom}`, r: MASTERCLASS[i].r, ouvre: () => setFiche(i) }));
 
   const f = fiche === null ? null : MASTERCLASS[fiche];
   return (
     <>
-      <section className="cie" data-mosaique>
-        <Mosaic motif="ondes" ton="clair" />
-        <div className="cie-t">
-          <h1 data-calme>Nos masterclass, <span>un expert chaque mois.</span></h1>
-          <div className="row"><a className="b cie-b" href="#toutes">Les thèmes</a><a className="b b-y cie-s" href={`mailto:${EVENT_EMAIL}?subject=${encodeURIComponent("Devenir speaker")}`}>Devenir speaker<i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg></i></a></div>
-        </div>
+      <div className="he-1 he-mc">
+        <section className="he" data-mosaique>
+          <Mosaic motif="ondes" ton="clair" className="he-px" />
+          <div className="he-t">
+            <h1 data-calme>Nos masterclass, <span>un expert chaque mois.</span></h1>
+            <div className="row" data-calme><a className="b b-y" href={`mailto:${EVENT_EMAIL}?subject=${encodeURIComponent("Devenir speaker")}`}>Devenir speaker</a><a className="b b-c" href="#toutes">Les thèmes</a></div>
+          </div>
+        </section>
         <ArcBand affiches={affiches} />
-      </section>
+        <dl className="fi"><div><dt>masterclass en 2026</dt><dd>16</dd></div><div><dt>par mois, au minimum</dt><dd>1</dd></div><div><dt>domaines</dt><dd>{DOMAINES.length}</dd></div></dl>
+      </div>
 
       <section className="wrap" id="toutes" aria-labelledby="mc-t">
         <div className="tete">
@@ -45,7 +48,7 @@ export default function Masterclass() {
         <Defile className="mc" nom="Masterclass, à faire glisser">
           {MASTERCLASS.map((q, i) => (!filtre || q.domaine === filtre) && (
             <button key={q.id} type="button" className="mc-c" data-trame onClick={() => setFiche(i)}>
-              <span className="mc-p"><Image src={`/images/portraits/${q.id === "william" ? "elong" : q.id}.jpg`} alt="" width={480} height={600} sizes="(max-width: 620px) 30vw, 200px" /></span>
+              <span className="mc-p"><Image src={`/images/portraits/${q.id === "william" ? "elong" : q.id}.jpg`} alt="" width={480} height={600} sizes="(max-width: 620px) 45vw, 260px" /></span>
               <span className="mc-x"><i>{q.quand ?? "En ligne"}</i><strong>{q.theme}</strong><span>{q.nom}</span></span>
             </button>
           ))}

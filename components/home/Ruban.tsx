@@ -1,8 +1,10 @@
 "use client";
 import Image from "next/image";
 import { useRef } from "react";
-import { VISAGES } from "@/lib/contenu";
+import { GROUPES, VISAGES } from "@/lib/contenu";
 import { reduced, useDrag, useFrame } from "./hooks";
+
+const SUITE = VISAGES.flatMap((v, i) => { const p = { id: v.id, src: `portraits/${v.id}`, nom: v.nom, role: v.role, pos: "50% 30%" }; return i % 3 === 1 && GROUPES[(i - 1) / 3] ? [p, { ...GROUPES[(i - 1) / 3], id: `g${i}` }] : [p]; });
 
 /** Ruban de portraits qui ondule. On le tire, il reprend sa course (idée reprise de Kringle, redessinée). */
 export default function Ruban() {
@@ -26,9 +28,9 @@ export default function Ruban() {
   });
   return (
     <div className="rub" ref={box}>
-      {VISAGES.map((v) => (
+      {SUITE.map((v) => (
         <figure className="rub-i" key={v.id}>
-          <Image src={`/images/portraits/${v.id}.jpg`} alt="" width={480} height={600} sizes="240px" draggable={false} loading="eager" />
+          <Image src={`/images/${v.src}.jpg`} alt="" width={480} height={600} sizes="(max-width: 700px) 320px, 480px" style={{ objectPosition: v.pos }} draggable={false} loading="eager" />
           <figcaption><b>{v.nom}</b>{v.role}</figcaption>
         </figure>
       ))}

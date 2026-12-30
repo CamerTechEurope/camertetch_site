@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import Compte from "@/components/home/Compte";
+import LogoConnect from "@/components/home/LogoConnect";
 import Mosaic from "@/components/home/Mosaic";
 
 export const metadata: Metadata = {
@@ -9,26 +10,21 @@ export const metadata: Metadata = {
   description: "La grande rencontre annuelle de la tech camerounaise et africaine en Europe. Deuxième édition le 17 avril 2027 à Paris ; retour sur la première, le 28 mars 2026.",
 };
 
-const Va = ({ children }: { children: string }) => <b className="b b-y edi-v">{children}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg></b>;
-
 export default function Page() {
   return (
     <div className="hx">
-      <section className="edt" aria-labelledby="ct-h"><h1 id="ct-h">Notre grand rendez-vous tech, une fois par an.</h1></section>
+      <section className="edt" aria-labelledby="ct-h"><h1 id="ct-h">Notre grand rendez-vous tech</h1></section>
       <section className="edi" aria-label="Choisir une édition">
-        <Link href="/camertech-connect/edition-2" className="edi-c edi-2" data-mosaique>
-          <Mosaic motif="signal" />
-          <Compte />
-          <Image src="/brand/connect-2-clair.svg" alt="Camer’Tech Connect, deuxième édition" width={548} height={270} data-calme preload />
-          <span className="edi-t" data-calme><strong>17 avril 2027, Paris</strong><span>Conférences, exposants et finale du Challenge en direct.</span></span>
-          <Va>Découvrir l’édition 2</Va>
-        </Link>
-        <Link href="/camertech-connect/edition-1" className="edi-c edi-1">
-          <Image className="edi-f" src="/images/connect/04.jpg" alt="" fill sizes="(max-width: 900px) 92vw, 560px" preload />
-          <Image src="/brand/connect-1-clair.svg" alt="Camer’Tech Connect, première édition" width={548} height={270} />
-          <span className="edi-t"><strong>28 mars 2026, Paris</strong><span>Plus de 300 participants, à Paris et en ligne.</span></span>
-          <Va>Revivre l’édition 1</Va>
-        </Link>
+        <article>
+          <Link href="/camertech-connect/edition-2" className="ban ch-cadre" data-mosaique aria-label="Camer’Tech Connect, deuxième édition"><Mosaic motif="signal" /><LogoConnect edition={2} /></Link>
+          <div className="inf"><h2>17 avril 2027</h2><p>Maison de la Chimie, Paris</p><Compte /></div>
+          <div className="ouv-a"><Link className="b b-y" href="/camertech-connect/edition-2#billetterie">Réserver</Link><Link className="b b-c" href="/camertech-connect/edition-2">Le programme</Link></div>
+        </article>
+        <article>
+          <Link href="/camertech-connect/edition-1" className="ban ch-cadre ban-f" data-trame aria-label="Camer’Tech Connect, première édition"><Image src="/images/connect/04.jpg" alt="" fill sizes="(max-width: 900px) 92vw, 680px" preload /><LogoConnect edition={1} /></Link>
+          <div className="inf"><h2>28 mars 2026</h2><p>Plus de 300 participants, à Paris et en ligne</p></div>
+          <div className="ouv-a"><Link className="b b-c" href="/camertech-connect/edition-1">Revoir la première édition</Link></div>
+        </article>
       </section>
     </div>
   );

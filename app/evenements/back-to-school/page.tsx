@@ -20,7 +20,7 @@ const PROG: { i: Icone; t: string; x: string }[] = [
 export default function Page() {
   return (
     <div className="hx">
-      <Banniere motif="tissage" className="ouv-b" titre="Nouveau en France ? Vous n’êtes pas seul."
+      <Banniere motif="tissage" titre="Nouveau en France ? Vous n’êtes pas seul."
         actions={<a className="b b-y" href={JOIN_URL} target="_blank" rel="noreferrer">Trouver de l’aide</a>}>
         <div className="pile"><Image src="/images/vie/bts.jpg" alt="Affiche de Back to School 2026" width={812} height={900} sizes="360px" preload /><Image src="/images/vie/bts-programme.jpg" alt="Programme de Back to School 2026" width={812} height={900} sizes="360px" /></div>
       </Banniere>

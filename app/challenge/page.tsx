@@ -10,7 +10,6 @@ export const metadata: Metadata = {
 };
 
 const mail = `mailto:${EVENT_EMAIL}?subject=${encodeURIComponent("Je m’inscris au Challenge CamerTech")}&body=${encodeURIComponent("Prénom et nom :\nVille :\nMon métier ou mes études :\n")}`;
-const fleche = <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 
 export default function ChallengePage() {
   return (
@@ -20,7 +19,7 @@ export default function ChallengePage() {
           <Mosaic motif="binaire" ton="vert" />
           <h1><Image className="ch-logo" data-calme src="/brand/challenge.png" alt="Camer’Tech Challenge, saison 1 : le hackathon, en mars 2027" width={840} height={204} unoptimized preload /></h1>
         </section>
-        <div className="ch-act"><a className="b b-y" href={mail}>Je m’inscris au hackathon{fleche}</a></div>
+        <div className="ouv-a"><a className="b b-y" href={mail}>Je m’inscris au hackathon</a></div>
         <dl className="fi">
           <div><dt>talents africains</dt><dd>20</dd></div>
           <div><dt>heures</dt><dd>72</dd></div>
@@ -31,7 +30,7 @@ export default function ChallengePage() {
       <section className="wrap" aria-labelledby="fin-t">
         <div className="end">
           <h2 id="fin-t">Quel défi leur confier ?</h2>
-          <a className="b b-d" href={mail}>Je m’inscris{fleche}</a>
+          <a className="b b-d" href={mail}>Je m’inscris</a>
         </div>
       </section>
     </div>

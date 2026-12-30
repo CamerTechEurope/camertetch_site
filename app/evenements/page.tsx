@@ -28,8 +28,8 @@ export default function Page() {
       <section className="ev" data-mosaique aria-labelledby="ev-t">
         <Mosaic motif="ondes" ton="clair" />
         <Flottants>
-          <h1 id="ev-t" data-calme>Se retrouver, en ligne et en <span className="nw">vrai<Apostrophe className="ev-apo" /></span></h1>
-          <a className="b b-d" href={`mailto:${EVENT_EMAIL}?subject=${encodeURIComponent("Être invité aux événements")}`}>Être invité<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg></a>
+          <h1 id="ev-t" data-calme>Nos <span className="nw">événements<Apostrophe className="ev-apo" /></span></h1>
+          <a className="b b-d" href={`mailto:${EVENT_EMAIL}?subject=${encodeURIComponent("Être invité aux événements")}`}>Être invité</a>
         </Flottants>
       </section>
 

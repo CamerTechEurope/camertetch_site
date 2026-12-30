@@ -76,7 +76,7 @@ export default function Vitrine() {
         </h3>
         <p key={cible}>{a.ligne}</p>
         <div className="vi-b">
-          <Link className="b b-d vi-l" href={a.href}>{a.lien}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg></Link>
+          <Link className="b b-d vi-l" href={a.href}>{a.lien}</Link>
         </div>
       </div>
       <div className="vi-g" ref={bento}>
