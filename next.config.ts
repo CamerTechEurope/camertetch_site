@@ -4,6 +4,8 @@ const nextConfig: NextConfig = {
   output: "standalone",
   images: {
     domains: [],
+    // Une seule qualité, haute, pour toutes les photos.
+    qualities: [90],
   },
 };
 
