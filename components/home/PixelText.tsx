@@ -11,6 +11,7 @@ export default function PixelText({ lines, ink, dust, className }: { lines: read
     let cells: { x: number; y: number; on: boolean; n: number }[] = [];
     const build = () => {
       ({ x, w, h } = fit(c, 2));
+      if (!w || !h) return;
       const cols = 46, rows = Math.round((cols * h) / w);
       g = w / cols;
       const o = document.createElement("canvas");

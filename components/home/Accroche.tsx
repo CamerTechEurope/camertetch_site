@@ -37,7 +37,7 @@ export default function Accroche({ phrases }: { phrases: readonly string[] }) {
     if (reduced()) return;
     let raf = 0, mort = false;
     const lance = () => {
-      if (mort) return;
+      if (mort || !c.clientWidth || !c.clientHeight) return;
       const b = c.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2), q = Math.max(3, Math.round(parseFloat(getComputedStyle(el).fontSize) / 15));
       c.width = b.width * d; c.height = b.height * d;
       const x = c.getContext("2d", { willReadFrequently: true })!, st = getComputedStyle(el);
