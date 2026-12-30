@@ -1,14 +1,16 @@
 "use client";
-import Image from "next/image";
-import { useRef } from "react";
+import Image from "@/components/home/Photo";
+import { useEffect, useRef, useState } from "react";
 import { GROUPES, VISAGES } from "@/lib/contenu";
+import { apres } from "@/lib/reseau";
 import { reduced, useDrag, useFrame } from "./hooks";
 
 const SUITE = VISAGES.flatMap((v, i) => { const p = { id: v.id, src: `portraits/${v.id}`, nom: v.nom, role: v.role, pos: "50% 30%" }; return i % 3 === 1 && GROUPES[(i - 1) / 3] ? [p, { ...GROUPES[(i - 1) / 3], id: `g${i}` }] : [p]; });
 
 /** Ruban de portraits qui ondule. On le tire, il reprend sa course (idée reprise de Kringle, redessinée). */
 export default function Ruban() {
-  const box = useRef<HTMLDivElement>(null), off = useRef(0), vel = useRef(0), draw = useRef<((t: number, dt: number) => void) | null>(null);
+  const box = useRef<HTMLDivElement>(null), off = useRef(0), vel = useRef(0), draw = useRef<((t: number, dt: number) => void) | null>(null), [tout, setTout] = useState(false);
+  useEffect(() => apres(() => setTout(true)), []);
   useDrag(box, (dx) => { off.current += dx; vel.current = reduced() ? 0 : dx; if (reduced()) draw.current?.(0, 0); });
   useFrame(box, () => {
     const el = box.current!, it = [...el.querySelectorAll<HTMLElement>(".rub-i")], n = it.length, souris = window.matchMedia("(hover: hover)").matches;
@@ -28,9 +30,9 @@ export default function Ruban() {
   });
   return (
     <div className="rub" ref={box}>
-      {SUITE.map((v) => (
-        <figure className="rub-i" key={v.id}>
-          <Image src={`/images/${v.src}.jpg`} alt="" width={480} height={600} sizes="(max-width: 700px) 320px, 480px" style={{ objectPosition: v.pos }} draggable={false} loading="eager" />
+      {SUITE.map((v, i) => (
+        <figure className="rub-i" key={v.id} style={{ transform: `translate(${(i * 93).toFixed(0)}%,12%)` }}>
+          {tout || i < 8 ? <Image src={`/images/${v.src}.jpg`} alt="" width={480} height={600} sizes="(max-width: 700px) 320px, 480px" style={{ objectPosition: v.pos }} draggable={false} loading="eager" /> : <span className="rub-v" />}
           <figcaption><b>{v.nom}</b>{v.role}</figcaption>
         </figure>
       ))}

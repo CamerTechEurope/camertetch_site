@@ -1,5 +1,5 @@
 "use client";
-import Image from "next/image";
+import Image from "@/components/home/Photo";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { ANNEE } from "@/lib/contenu";

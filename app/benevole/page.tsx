@@ -1,15 +1,12 @@
-import type { Metadata } from "next";
-import Image from "next/image";
+import Image from "@/components/home/Photo";
 import Badges from "@/components/home/Badges";
 import Banniere from "@/components/home/Banniere";
 import { Pix } from "@/components/home/marks";
 import { BENEVOLE_URL, BENEVOLE_WA } from "@/lib/home";
 import type { Icone } from "@/lib/pixels";
+import { fiche } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Devenir bénévole | Camer’Tech Europe",
-  description: "Rejoignez les bénévoles de Camer’Tech Europe : événements, communication, technique et partenariats.",
-};
+export const metadata = fiche("/benevole", "Devenir bénévole | Camer’Tech Europe", "Rejoignez les bénévoles de Camer’Tech Europe : événements, communication, technique et partenariats.");
 
 const MISSIONS: { i: Icone; t: string; x: string }[] = [
   { i: "calendrier", t: "Événements", x: "Préparer et faire vivre les rencontres." },

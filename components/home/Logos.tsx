@@ -1,5 +1,5 @@
 "use client";
-import Image from "next/image";
+import Image from "@/components/home/Photo";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { PARTENAIRES } from "@/lib/contenu";
@@ -13,7 +13,7 @@ function Un({ p, double, ouvert, vif, touche }: { p: P; double?: boolean; ouvert
     <li aria-hidden={double || undefined}>
       <button type="button" tabIndex={double ? -1 : undefined} data-vif={vif} data-ouvert={ouvert} aria-label={p.url ? `${p.nom} : proposer la visite du site` : p.nom}
         onClick={(e) => { const deux = e.detail === 0 || e.timeStamp - dernier.current < 450; dernier.current = deux ? 0 : e.timeStamp; touche(deux && !!p.url); }}>
-        <Image src={`/images/partenaires/${p.logo}`} alt="" width={p.w} height={p.h} unoptimized loading="eager" draggable={false} />
+        <Image src={`/images/partenaires/${p.logo}`} alt="" width={p.w} height={p.h} sizes="220px" loading="eager" draggable={false} />
       </button>
       {ouvert && <span className="lgs-v"><a href={p.url} target="_blank" rel="noreferrer">Visiter le site</a></span>}
     </li>

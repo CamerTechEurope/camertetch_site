@@ -1,12 +1,9 @@
-import type { Metadata } from "next";
-import Image from "next/image";
+import Image from "@/components/home/Photo";
 import Banniere from "@/components/home/Banniere";
 import { CONTACT_EMAIL, EVENT_EMAIL, ODEL_URL, PARTNER_EMAIL } from "@/lib/home";
+import { fiche } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Mentions légales | Camer’Tech Europe",
-  description: "Mentions légales de Camertech Europe, association loi 1901, RNA W771023572, siège social à Chelles (77500).",
-};
+export const metadata = fiche("/mentions-legales", "Mentions légales | Camer’Tech Europe", "Mentions légales de Camertech Europe, association loi 1901, RNA W771023572, siège social à Chelles (77500).");
 
 const M = ({ a }: { a: string }) => <a className="go" href={`mailto:${a}`}>{a}</a>;
 

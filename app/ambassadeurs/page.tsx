@@ -1,15 +1,12 @@
-import type { Metadata } from "next";
 import { Handjet } from "next/font/google";
 import Badges from "@/components/home/Badges";
 import Mosaic from "@/components/home/Mosaic";
 import { WHATSAPP } from "@/lib/home";
+import { fiche } from "@/lib/seo";
 
 const pixel = Handjet({ subsets: ["latin"], weight: "600", display: "swap" });
 
-export const metadata: Metadata = {
-  title: "Les ambassadeurs | Camer’Tech Europe",
-  description: "Les ambassadeurs de Camer’Tech Europe font vivre la communauté dans leur ville. Lyon, Rouen, et bientôt la vôtre.",
-};
+export const metadata = fiche("/ambassadeurs", "Les ambassadeurs | Camer’Tech Europe", "Les ambassadeurs de Camer’Tech Europe font vivre la communauté dans leur ville. Lyon, Rouen, et bientôt la vôtre.");
 
 /** Un badge par ambassadeur connu. Le dernier est une place libre. Ajouter une ligne suffit pour en montrer un de plus. */
 const EQUIPE = [

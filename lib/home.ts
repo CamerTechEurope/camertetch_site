@@ -23,6 +23,30 @@ export const NAV = [
   { href: "/partenaires", label: "Partenaires" },
 ];
 
+const mail = (a: string, objet: string) => `mailto:${a}?subject=${encodeURIComponent(objet)}`;
+
+/** Menu : chaque onglet se déplie sur ses pages et ses actions. `pages` : adresses qui allument l’onglet. `fort` : action mise en avant. */
+export const MENU: { label: string; href: string; pages: string[]; liens: { href: string; label: string; fort?: boolean }[] }[] = [
+  { label: "L’association", href: "/about", pages: ["/about", "/media"], liens: [
+    { href: "/about", label: "Qui sommes-nous" }, { href: "/about#annee", label: "Notre année 2026" }, { href: "/media#presse", label: "La presse en parle" }, { href: "/media#kit", label: "Logos et photos" }, { href: `mailto:${CONTACT_EMAIL}`, label: "Nous écrire" }] },
+  { label: "Événements", href: "/evenements", pages: ["/evenements", "/camertech-connect"], liens: [
+    { href: "/camertech-connect/edition-2#billetterie", label: "Billetterie", fort: true }, { href: "/evenements", label: "Tous les événements" }, { href: "/camertech-connect/edition-2", label: "Connect 2, le 17 avril 2027" }, { href: "/camertech-connect/edition-1", label: "Connect 1, retour en images" }, { href: "/evenements/back-to-school", label: "Back to School" }] },
+  { label: "Masterclass", href: "/masterclass", pages: ["/masterclass"], liens: [
+    { href: mail(EVENT_EMAIL, "Devenir speaker"), label: "Devenir speaker", fort: true }, { href: "/masterclass#toutes", label: "Toutes les masterclass" }] },
+  { label: "Challenge", href: "/challenge", pages: ["/challenge"], liens: [
+    { href: mail(EVENT_EMAIL, "Je m’inscris au Challenge CamerTech"), label: "Je m’inscris", fort: true }, { href: "/challenge", label: "Le hackathon" }, { href: "/challenge#teaser", label: "Voir le teaser" }] },
+  { label: "Communauté", href: "/communaute", pages: ["/communaute", "/ambassadeurs", "/benevole"], liens: [
+    { href: "/benevole", label: "Devenir bénévole", fort: true }, { href: "/ambassadeurs", label: "Devenir ambassadeur", fort: true }, { href: "/communaute", label: "La communauté" }, { href: WHATSAPP, label: "Le groupe WhatsApp" }] },
+  { label: "Partenaires", href: "/partenaires", pages: ["/partenaires"], liens: [
+    { href: "/partenaires#apports", label: "Devenir partenaire", fort: true }, { href: mail(PARTNER_EMAIL, "Dossier de partenariat"), label: "Recevoir le dossier" }, { href: mail(PARTNER_EMAIL, "Exposer à CamerTech Connect"), label: "Exposer à Connect 2" }] },
+];
+
+/** Accès directs, en tête du menu sur téléphone et tablette. */
+export const DIRECT = [
+  { href: "/camertech-connect/edition-2#billetterie", label: "Billetterie" }, { href: "/challenge", label: "Hackathon" },
+  { href: "/benevole", label: "Devenir bénévole" }, { href: "/ambassadeurs", label: "Devenir ambassadeur" },
+];
+
 /** Phrases d’ouverture. La première revient une fois sur deux. */
 export const ACCROCHES = [
   "La tech africaine rayonne depuis l’Europe.",
@@ -35,7 +59,7 @@ export const ACCROCHES = [
 export const FIGURES = [
   { n: "2 500+", l: "membres dans la communauté" },
   { n: "1 700+", l: "participants cumulés" },
-  { n: "300+", l: "au premier Connect" },
+  { n: "500+", l: "membres actifs" },
 ];
 
 /** Bandeau d’ouverture : la communauté, ses intervenants et la première édition de Connect. */

@@ -91,7 +91,7 @@ export const APPORTS: { titre: string; texte: string; icone: Icone }[] = [
 export const PARTENAIRES: { nom: string; logo: string; w: number; h: number; url?: string }[] = [
   { nom: "Pilink", logo: "pilink.svg", w: 200, h: 100, url: "https://pi-link.fr" },
   { nom: "ESMES", logo: "esmes.png", w: 360, h: 360, url: "https://esmes-lyon.com" },
-  { nom: "Yankap", logo: "yankap.svg", w: 579, h: 167, url: "https://yankap.com" },
+  { nom: "Yankap", logo: "yankap.svg", w: 579, h: 167, url: "https://yankap.cm" },
   { nom: "Shwîter", logo: "shwiter.svg", w: 749, h: 171, url: "https://shwiter.com" },
   { nom: "Kanora", logo: "kanora.svg", w: 1566, h: 580 },
   { nom: "Charis Data Consulting", logo: "charis.svg", w: 526, h: 314 },

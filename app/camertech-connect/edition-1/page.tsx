@@ -1,13 +1,10 @@
-import type { Metadata } from "next";
-import Image from "next/image";
+import Image from "@/components/home/Photo";
 import Link from "next/link";
 import LogoConnect from "@/components/home/LogoConnect";
 import { INVITES } from "@/lib/contenu";
+import { fiche } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "CamerTech Connect, première édition : 28 mars 2026 | Camer’Tech Europe",
-  description: "Retour sur la première édition de CamerTech Connect, le 28 mars 2026 à Paris : plus de 300 participants, six invités, la vidéo et les photos.",
-};
+export const metadata = fiche("/camertech-connect/edition-1", "CamerTech Connect, première édition : 28 mars 2026 | Camer’Tech Europe", "Retour sur la première édition de CamerTech Connect, le 28 mars 2026 à Paris : plus de 300 participants, six invités, la vidéo et les photos.");
 
 const CHIFFRES = [["300+", "participants"], ["100+", "à Paris"], ["200+", "en ligne"]];
 
@@ -26,7 +23,7 @@ export default function Page() {
       <section className="wrap" aria-labelledby="vd-t">
         <div className="e1">
           <div className="e1-x"><h2 id="vd-t">La journée en vidéo</h2><Link className="go" href="/media#presse">Ce qu’en dit la presse</Link></div>
-          <video controls preload="none" playsInline poster="/images/connect/02.jpg" aria-label="Images de la première édition de CamerTech Connect"><source src="/images/connect/video.mp4" type="video/mp4" /></video>
+          <video controls preload="none" playsInline poster="/images/connect/02.jpg" aria-label="Images de la première édition de CamerTech Connect"><source src="/video/connect-1.mp4" type="video/mp4" /></video>
         </div>
       </section>
       <section className="wrap" aria-labelledby="al-t">

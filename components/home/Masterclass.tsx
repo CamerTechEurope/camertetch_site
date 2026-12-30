@@ -1,6 +1,6 @@
 "use client";
 import { X } from "lucide-react";
-import Image from "next/image";
+import Image from "@/components/home/Photo";
 import { useEffect, useRef, useState } from "react";
 import { EVENT_EMAIL, JOIN_URL } from "@/lib/home";
 import { MASTERCLASS, type Domaine } from "@/lib/contenu";

@@ -1,16 +1,13 @@
-import type { Metadata } from "next";
-import Image from "next/image";
+import Image from "@/components/home/Photo";
 import Link from "next/link";
 import Banniere from "@/components/home/Banniere";
 import Ruban from "@/components/home/Ruban";
 import { Pix } from "@/components/home/marks";
 import { JOIN_URL, WHATSAPP, LINKEDIN } from "@/lib/home";
 import type { Icone } from "@/lib/pixels";
+import { fiche } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "La communauté | Camer’Tech Europe",
-  description: "Plus de 2 500 membres, des ambassadeurs dans les villes, des talents mis en lumière : la communauté tech camerounaise et africaine en Europe.",
-};
+export const metadata = fiche("/communaute", "La communauté | Camer’Tech Europe", "Plus de 2 500 membres, des ambassadeurs dans les villes, des talents mis en lumière : la communauté tech camerounaise et africaine en Europe.");
 
 const POUR: { i: Icone; t: string; x: string }[] = [
   { i: "message", t: "Poser vos questions", x: "Études, code, entretiens, démarches." },

@@ -1,13 +1,10 @@
-import type { Metadata } from "next";
 import Apports from "@/components/home/Apports";
 import Banniere from "@/components/home/Banniere";
 import Logos from "@/components/home/Logos";
 import { PARTNER_EMAIL } from "@/lib/home";
+import { fiche } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Partenaires | Camer’Tech Europe",
-  description: "Recruter, poser un défi, exposer à Connect, transmettre une expertise : construisez un partenariat avec Camer’Tech Europe.",
-};
+export const metadata = fiche("/partenaires", "Partenaires | Camer’Tech Europe", "Recruter, poser un défi, exposer à Connect, transmettre une expertise : construisez un partenariat avec Camer’Tech Europe.");
 
 export default function Page() {
   return (

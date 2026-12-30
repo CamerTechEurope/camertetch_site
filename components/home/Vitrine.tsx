@@ -1,5 +1,5 @@
 "use client";
-import Image from "next/image";
+import Image from "@/components/home/Photo";
 import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { VITRINE, type Carte, type Photo } from "@/lib/vitrine";
@@ -81,7 +81,7 @@ export default function Vitrine() {
       </div>
       <div className="vi-g" ref={bento}>
         <Vue p={s.photos[0]} c="a" /><Bloc k={s.cartes[0]} c="d" />
-        <Link className={`vi-c vi-logo${s.sombre ? " sombre" : ""}`} href={s.href}><Image key={s.logo} src={s.logo} alt={s.nom} width={600} height={200} unoptimized /></Link>
+        <Link className={`vi-c vi-logo${s.sombre ? " sombre" : ""}`} href={s.href}><Image key={s.logo} src={s.logo} alt={s.nom} width={600} height={200} sizes="(max-width: 900px) 62vw, 420px" /></Link>
         <Vue p={s.photos[1]} c="e" /><Bloc k={s.cartes[1]} c="h" /><Vue p={s.photos[2]} c="f" />
         <canvas aria-hidden="true" />
       </div>

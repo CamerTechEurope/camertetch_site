@@ -1,11 +1,8 @@
-import type { Metadata } from "next";
 import Masterclass from "@/components/home/Masterclass";
 import { EVENT_EMAIL } from "@/lib/home";
+import { fiche } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Masterclass en ligne | Camer’Tech Europe",
-  description: "Carrière, data, cybersécurité, entrepreneuriat : retrouvez les masterclass de Camer’Tech Europe et leurs intervenants.",
-};
+export const metadata = fiche("/masterclass", "Masterclass en ligne | Camer’Tech Europe", "Carrière, data, cybersécurité, entrepreneuriat : retrouvez les masterclass de Camer’Tech Europe et leurs intervenants.");
 
 export default function Page() {
   return (
