@@ -1,48 +1,34 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import Banniere from "@/components/home/Banniere";
 import Compte from "@/components/home/Compte";
-import { Pix } from "@/components/home/marks";
-import { INVITES } from "@/lib/contenu";
-import { JOIN_URL, PARTNER_EMAIL } from "@/lib/home";
-import type { Icone } from "@/lib/pixels";
+import Mosaic from "@/components/home/Mosaic";
 
 export const metadata: Metadata = {
-  title: "CamerTech Connect, 17 avril 2027 à Paris | Camer’Tech Europe",
-  description: "La grande rencontre annuelle de la tech camerounaise et africaine en Europe : conférences, exposants et finale du Challenge en direct, à la Maison de la Chimie.",
+  title: "CamerTech Connect, les deux éditions | Camer’Tech Europe",
+  description: "La grande rencontre annuelle de la tech camerounaise et africaine en Europe. Deuxième édition le 17 avril 2027 à Paris ; retour sur la première, le 28 mars 2026.",
 };
 
-const JOUR: { i: Icone; t: string; x: string }[] = [
-  { i: "micro", t: "Des conférences", x: "Des parcours et des expertises, racontés par ceux qui les vivent." },
-  { i: "communaute", t: "Des exposants", x: "Entreprises, startups et associations à rencontrer sur leurs stands." },
-  { i: "trophee", t: "La finale du Challenge", x: "Les équipes finalistes défendent leur solution en direct sur scène." },
-];
+const Va = ({ children }: { children: string }) => <b className="b b-y edi-v">{children}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg></b>;
 
 export default function Page() {
   return (
     <div className="hx">
-      <Banniere motif="cameroun" className="ban-g ban-c" titre="CamerTech Connect revient à Paris." texte={<><b>Samedi 17 avril 2027, Maison de la Chimie.</b> La grande rencontre annuelle de la tech camerounaise et africaine en Europe.</>}
-        avant={<Compte />}
-        actions={<><a className="b b-y" href={JOIN_URL} target="_blank" rel="noreferrer">Être prévenu des inscriptions</a><a className="b b-o" href={`mailto:${PARTNER_EMAIL}?subject=${encodeURIComponent("Exposer à CamerTech Connect")}`}>Exposer ou soutenir</a></>} />
-      <section className="wrap" aria-labelledby="jo-t">
-        <h2 id="jo-t">Une journée, trois temps forts</h2>
-        <div className="qt qt-3">{JOUR.map((p) => <div key={p.t}><Pix i={p.i} /><h3>{p.t}</h3><p>{p.x}</p></div>)}</div>
-        <p className="suite"><Link className="go" href="/challenge">Comprendre le Challenge</Link></p>
-      </section>
-      <section className="wrap" aria-labelledby="e1-t">
-        <div className="e1">
-          <div className="e1-x">
-            <h2 id="e1-t">La première édition, en vrai</h2>
-            <p>Le 28 mars 2026, plus de 300 personnes se sont retrouvées à Paris et en ligne.</p>
-            <Link className="go" href="/media#presse">Lire ce qu’en dit la presse</Link>
-          </div>
-          <video controls preload="none" playsInline poster="/images/connect/04.jpg" aria-label="Images de la première édition de CamerTech Connect"><source src="/images/connect/video.mp4" type="video/mp4" /></video>
-        </div>
-      </section>
-      <section className="wrap" aria-labelledby="iv-t">
-        <h2 id="iv-t">Ils ont ouvert la voie</h2>
-        <div className="gens">{INVITES.map((g) => <figure key={g.id}><Image src={`/images/portraits/${g.id}.jpg`} alt="" width={480} height={600} sizes="(max-width: 620px) 46vw, 300px" /><figcaption><b>{g.nom}</b>{g.role}</figcaption></figure>)}</div>
+      <section className="edt" aria-labelledby="ct-h"><h1 id="ct-h">Une fois par an, la tech africaine d’Europe se retrouve.</h1></section>
+      <section className="edi" aria-label="Choisir une édition">
+        <Link href="/camertech-connect/edition-2" className="edi-c edi-2" data-mosaique>
+          <Mosaic motif="signal" />
+          <Compte />
+          <Image src="/brand/connect-2-clair.svg" alt="Camer’Tech Connect, deuxième édition" width={548} height={270} data-calme preload />
+          <span className="edi-t" data-calme><strong>17 avril 2027, Paris</strong><span>Conférences, exposants et finale du Challenge en direct.</span></span>
+          <Va>Découvrir l’édition 2</Va>
+        </Link>
+        <Link href="/camertech-connect/edition-1" className="edi-c edi-1">
+          <Image className="edi-f" src="/images/connect/04.jpg" alt="" fill sizes="(max-width: 900px) 92vw, 560px" preload />
+          <Image src="/brand/connect-1-clair.svg" alt="Camer’Tech Connect, première édition" width={548} height={270} />
+          <span className="edi-t"><strong>28 mars 2026, Paris</strong><span>Plus de 300 participants, à Paris et en ligne.</span></span>
+          <Va>Revivre l’édition 1</Va>
+        </Link>
       </section>
     </div>
   );

@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import Annee from "@/components/home/Annee";
-import Banniere from "@/components/home/Banniere";
+import Apostrophe from "@/components/home/Apostrophe";
+import Carte from "@/components/home/Carte";
+import Mosaic from "@/components/home/Mosaic";
 import { JOIN_URL } from "@/lib/home";
 
 export const metadata: Metadata = {
@@ -11,18 +13,25 @@ export const metadata: Metadata = {
 };
 
 const FAIRE = [
-  { t: "Relier", x: "Des étudiants, des salariés et des fondateurs qui travaillaient chacun de leur côté.", c: "g" },
-  { t: "Transmettre", x: "Des masterclass et des débats où l’expérience des uns fait gagner du temps aux autres.", c: "y" },
-  { t: "Bâtir", x: "Un pont entre l’Europe et l’Afrique, par des projets, du mentorat et des défis réels.", c: "r" },
+  { t: "Relier", x: "Étudiants, salariés, fondateurs.", c: "g" },
+  { t: "Transmettre", x: "L’expérience des uns fait gagner du temps aux autres.", c: "y" },
+  { t: "Bâtir", x: "Un pont entre l’Europe et l’Afrique.", c: "r" },
 ];
 
 export default function Page() {
   return (
     <div className="hx">
-      <Banniere motif="arche" className="ban-m" titre="Seuls, on cherche. Ensemble, on ouvre des portes." texte="Camer’Tech Europe est née d’un constat simple : les talents tech camerounais et africains sont partout en Europe, mais ils se connaissent peu. L’association les relie."
-        actions={<><a className="b b-y" href={JOIN_URL} target="_blank" rel="noreferrer">Rejoindre l’association</a><a className="b b-o" href="#annee">Voir notre année</a></>} />
+      <section className="pnt" data-mosaique>
+        <Mosaic motif="tissage" />
+        <div className="pnt-t">
+          <h1 data-calme>Un pont entre l’Afrique et&nbsp;<span className="nw">l’Europe<Apostrophe className="ev-apo" /></span></h1>
+          <p data-calme>Nos talents tech sont partout. L’association les relie.</p>
+          <div className="row" data-calme><a className="b b-y" href={JOIN_URL} target="_blank" rel="noreferrer">Rejoindre</a><a className="b b-o" href="#annee">Voir notre année</a></div>
+        </div>
+        <Carte />
+      </section>
       <section className="wrap" aria-labelledby="fa-t">
-        <h2 id="fa-t">Trois verbes pour une association</h2>
+        <h2 id="fa-t">Ce qui nous porte</h2>
         <div className="ver">{FAIRE.map((f) => <div key={f.t} className={`pc-${f.c}`}><h3>{f.t}</h3><p>{f.x}</p></div>)}</div>
       </section>
       <section className="wrap" id="annee" aria-labelledby="an-t">
@@ -31,7 +40,7 @@ export default function Page() {
       </section>
       <section className="wrap" aria-labelledby="su-t">
         <div className="e1">
-          <div className="e1-x"><h2 id="su-t">Une association, des bénévoles</h2><p>Association loi 1901, déclarée en 2026, siège à Chelles. Plus de 20 bénévoles préparent les rencontres, les contenus et l’accueil des nouveaux membres.</p><Link className="go" href="/mentions-legales">Informations légales</Link></div>
+          <div className="e1-x"><h2 id="su-t">Une association, des bénévoles</h2><p>Association loi 1901, plus de 20 bénévoles.</p><Link className="go" href="/mentions-legales">Informations légales</Link></div>
           <div className="bin"><Image src="/images/community/photo-groupe.jpg" alt="Des membres de la communauté réunis" fill sizes="(max-width: 900px) 92vw, 640px" /></div>
         </div>
       </section>

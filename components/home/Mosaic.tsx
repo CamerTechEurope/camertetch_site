@@ -78,7 +78,7 @@ const MOTIFS: Record<Motif, (c: Cadre) => Valeur> = {
     };
   },
   cameroun: ({ cols, rows, w }) => {
-    const plein = lire(CAMEROUN), k = 44 / (rows - 3), larg = 34 / k, ox = w < 900 ? (cols - larg) / 2 : cols * 0.74 - larg / 2;
+    const plein = lire(CAMEROUN), k = 44 / (rows - 3), larg = 34 / k, ox = w < 900 ? (cols - larg) / 2 : cols * 0.8 - larg / 2;
     return (i, j, t) => plein(Math.floor((i - ox) * k), Math.floor((j - 1.5) * k)) ? 0.26 + 0.6 * Math.max(0, Math.sin(j * 0.22 + i * 0.07 - t * 0.0016)) ** 4 + noise(i, j) * 0.12 : 0;
   },
   signal: ({ cols }) => (i, j, t) => {
@@ -103,7 +103,7 @@ export default function Mosaic({ motif, ton = "vert", className = "mo" }: { moti
     const seaux: number[][] = pal.map(() => []), bits: number[] = [];
     const build = () => {
       ({ x, w, h } = fit(c));
-      g = w < 700 ? 11 : 14;
+      g = motif === "carte" || motif === "cameroun" ? (w < 700 ? 8 : 10) : w < 700 ? 11 : 14;
       cols = Math.ceil(w / g); rows = Math.ceil(h / g);
       feu = new Float32Array(cols * rows); frein = new Float32Array(cols * rows).fill(1);
       const box = c.getBoundingClientRect(), z = [...hote.querySelectorAll("[data-calme]")].map((e) => e.getBoundingClientRect());

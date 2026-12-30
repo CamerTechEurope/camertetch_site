@@ -24,7 +24,7 @@ export default function HomeNav() {
       <a className="skip" href="#contenu">Aller au contenu</a>
       <div className="hn-in">
         <Link href="/" className="hn-logo" onClick={() => setOpen(false)} aria-label="Camer’Tech Europe, accueil"><Image src="/brand/logo-horizontal.svg" alt="" width={239} height={40} unoptimized preload /></Link>
-        <button ref={btn} type="button" className="hn-m" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>{open ? "Fermer" : "Menu"}</button>
+        <button ref={btn} type="button" className="hn-m" aria-expanded={open} aria-controls="menu" aria-label={open ? "Fermer le menu" : "Ouvrir le menu"} onClick={() => setOpen(!open)}><i /><i /><i /></button>
         <nav aria-label="Navigation principale" id="menu">
           {NAV.map((n) => <Link key={n.href} href={n.href} aria-current={ici.startsWith(n.href) || (n.href === "/evenements" && ici === "/camertech-connect") ? "page" : undefined} onClick={() => setOpen(false)}>{n.label}</Link>)}
           <a className="b b-y hn-jm" href={JOIN_URL} target="_blank" rel="noreferrer">Rejoindre la communauté</a>

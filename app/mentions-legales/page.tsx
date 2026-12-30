@@ -12,7 +12,7 @@ const M = ({ a }: { a: string }) => <a className="go" href={`mailto:${a}`}>{a}</
 export default function MentionsLegalesPage() {
   return (
     <div className="hx">
-      <Banniere motif="binaire" className="ban-s" titre="Mentions légales" texte="Informations prévues par la loi du 21 juin 2004 pour la confiance dans l’économie numérique." />
+      <Banniere motif="binaire" titre="Mentions légales" texte="Informations prévues par la loi du 21 juin 2004 pour la confiance dans l’économie numérique." />
       <div className="wrap leg">
         <section><h2>Éditeur du site</h2><p>Camertech Europe, association déclarée à but non lucratif (loi du 1er juillet 1901).<br />Numéro RNA : W771023572.<br />Siège social : 77500 Chelles, France.<br />Direction de la publication : le Bureau de l’association.</p></section>
         <section><h2>Publication officielle</h2><p>Association déclarée à la sous-préfecture de Meaux et publiée au Journal officiel des associations et fondations d’entreprise, annonce numéro 2139 du 22 septembre 2026.</p></section>

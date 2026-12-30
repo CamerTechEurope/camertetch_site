@@ -3,6 +3,7 @@ import { Bricolage_Grotesque, DM_Sans } from "next/font/google";
 import "./globals.css";
 import "./home.css";
 import "./pages.css";
+import Trames from "@/components/home/Trames";
 import HomeNav from "@/components/home/HomeNav";
 import HomeFooter from "@/components/home/HomeFooter";
 
@@ -64,6 +65,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <HomeNav />
         <main id="contenu">{children}</main>
         <HomeFooter />
+        <Trames />
       </body>
     </html>
   );

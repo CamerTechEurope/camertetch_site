@@ -15,12 +15,12 @@ export default function HomeFooter() {
       <div className="hf-top">
         <div>
           <h2>Rejoignez Camer’Tech Europe.</h2>
-          <p>Le groupe WhatsApp est ouvert aux étudiants, aux professionnels et aux curieux de la tech.</p>
           <a className="b b-y" href={JOIN_URL} target="_blank" rel="noreferrer">Rejoindre la communauté</a>
         </div>
-        <div className="hf-c">
+        <div className="hf-c hf-s">
           <h3>Le site</h3>
           {NAV.map((n) => <Link key={n.href} href={n.href}>{n.label}</Link>)}
+          <Link href="/ambassadeurs">Ambassadeurs</Link>
         </div>
         <div className="hf-c">
           <h3>Nous suivre</h3>

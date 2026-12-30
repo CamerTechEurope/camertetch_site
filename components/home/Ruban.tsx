@@ -17,7 +17,7 @@ export default function Ruban() {
         let x = (i * pas + off.current) % tour;
         if (x < -c * 1.2) x += tour;
         if (x > tour - c * 1.2) x -= tour;
-        const u = (x + c / 2) * k + t * 0.00025, y = Math.sin(u) * A, r = Math.cos(u) * A * k * 48;
+        const u = (x + c / 2) * k + t * 0.00025, y = Math.sin(u) * A, r = Math.cos(u) * A * k * (w < 700 ? 28 : 48);
         e.style.transform = `translate(${x}px,${h / 2 - (c * 1.25) / 2 + y}px) rotate(${r}deg)`;
         e.style.zIndex = String(i % 2 ? 2 : 1);
         e.style.visibility = x > w ? "hidden" : "visible";
