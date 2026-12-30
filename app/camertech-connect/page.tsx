@@ -6,7 +6,7 @@ import { ArrowLeft, MessageCircle } from "lucide-react";
 export const metadata: Metadata = {
   title: "CamerTech Connect (CTC) — L'Événement Phare à Paris",
   description:
-    "CamerTech Connect est la grande rencontre annuelle de la diaspora tech camerounaise à Paris. Plus de 150 participants, keynotes prestigieuses, ateliers et opportunités.",
+    "CamerTech Connect est la grande rencontre annuelle de la diaspora tech camerounaise à Paris. Plus de 300 participants à la première édition, en salle et en ligne.",
   openGraph: {
     title: "CamerTech Connect (CTC) — Édition Annuelle à Paris",
     description:

@@ -11,11 +11,11 @@ export default function Challenge() {
   return (
     <section className="ch" aria-labelledby="ch-t">
       <div className="ch-l">
-        <h2 id="ch-t">Trois jours, puis la scène</h2>
-        <p>À chaque étape, une équipe quitte l’aventure. Choisissez un moment pour voir ce qui s’y joue.</p>
+        <h2 id="ch-t">48 heures, trois épreuves, une finale</h2>
+        <p>À chaque étape, le jury tranche. Choisissez un moment pour voir ce qui s’y joue.</p>
       </div>
       <div className="ch-r">
-        <div className="ch-tabs" role="tablist" aria-label="Les temps du Challenge" ref={tabs} onKeyDown={(k) => { if (k.key === "ArrowRight") go(i + 1); if (k.key === "ArrowLeft") go(i - 1); }}>
+        <div className="ch-tabs" role="tablist" aria-label="Les temps du Challenge" ref={tabs} onKeyDown={(k) => { if (k.key === "ArrowRight") go(i + 1); if (k.key === "ArrowLeft") go(i - 1); if (k.key === "Home") { k.preventDefault(); go(0); } if (k.key === "End") { k.preventDefault(); go(ETAPES.length - 1); } }}>
           {ETAPES.map((s, n) => (
             <button key={s.tab} role="tab" type="button" id={`ch-tab-${n}`} aria-controls="ch-pan" aria-selected={n === i} tabIndex={n === i ? 0 : -1} onClick={() => set(n)}>{s.tab}</button>
           ))}

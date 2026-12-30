@@ -2,21 +2,21 @@
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { FACES } from "@/lib/home";
-import { useDrag, useFrame } from "./hooks";
+import { reduced, useDrag, useFrame } from "./hooks";
 
 /** Bandeau courbe : on le fait tourner au doigt ou à la souris, il avance seul sinon. */
 export default function ArcBand() {
-  const box = useRef<HTMLDivElement>(null), off = useRef(0), vel = useRef(0), pause = useRef(false);
+  const box = useRef<HTMLDivElement>(null), off = useRef(0), vel = useRef(0), pause = useRef(false), draw = useRef<((t: number, dt: number) => void) | null>(null);
   const [paused, setPaused] = useState(false);
-  useDrag(box, (dx) => { off.current += dx; vel.current = dx; });
+  useDrag(box, (dx) => { off.current += dx; vel.current = reduced() ? 0 : dx; if (reduced()) draw.current?.(0, 0); });
   useFrame(box, () => {
-    const el = box.current!, items = [...el.querySelectorAll<HTMLElement>(".arc-i")], n = items.length;
-    return (_, dt) => {
+    const el = box.current!, items = [...el.querySelectorAll<HTMLElement>(".arc-i")], n = items.length, souris = window.matchMedia("(hover: hover)").matches;
+    return (draw.current = (_, dt) => {
       const w = el.clientWidth, card = items[0].offsetWidth, R = card * 4.1, step = (card * 1.09) / R, turn = step * n;
       if (!el.dataset.drag) {
         off.current += vel.current;
         vel.current *= 0.94;
-        if (!pause.current && !el.matches(":hover, :focus-within")) off.current -= dt * 0.022;
+        if (!pause.current && !(souris && el.matches(":hover"))) off.current -= dt * 0.022;
       }
       const lim = Math.min(1.15, (w / 2 + card) / R + 0.25);
       items.forEach((it, i) => {
@@ -27,7 +27,7 @@ export default function ArcBand() {
         it.style.visibility = on ? "visible" : "hidden";
         if (on) it.style.transform = `translate3d(${Math.sin(a) * R}px,0,${(1 - Math.cos(a)) * R}px) rotateY(${-a}rad)`;
       });
-    };
+    });
   });
   return (
     <div className="arc" ref={box}>

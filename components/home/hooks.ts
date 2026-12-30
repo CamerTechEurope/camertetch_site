@@ -19,22 +19,21 @@ export function useFrame(ref: RefObject<HTMLElement | null>, setup: () => ((t: n
     };
     const sync = () => {
       cancelAnimationFrame(raf);
-      if (still) { frame(4000, 0); return; }
+      if (still) return;
       if (seen && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(loop); }
     };
+    // Animations limitées : une image fixe, redessinée quand la taille ou les polices changent.
+    const fixe = () => requestAnimationFrame(() => { frame(4000, 0); frame(4000, 0); });
+    const ro = still ? new ResizeObserver(fixe) : null;
+    ro?.observe(el);
+    if (still) document.fonts?.ready.then(fixe);
     const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; sync(); }, { rootMargin: "80px" });
     io.observe(el);
     document.addEventListener("visibilitychange", sync);
-    return () => { cancelAnimationFrame(raf); io.disconnect(); document.removeEventListener("visibilitychange", sync); };
+    return () => { cancelAnimationFrame(raf); io.disconnect(); ro?.disconnect(); document.removeEventListener("visibilitychange", sync); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, deps);
 }
-
-/** Progression 0 à 1 d'une section épinglée. */
-export const progress = (el: HTMLElement) => {
-  const r = el.getBoundingClientRect();
-  return Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - window.innerHeight)));
-};
 
 /** Glisser horizontal avec inertie. Le défilement vertical reste disponible au doigt. */
 export function useDrag(ref: RefObject<HTMLElement | null>, onMove: (dx: number) => void) {

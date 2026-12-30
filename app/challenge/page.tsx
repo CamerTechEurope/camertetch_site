@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Challenge from "@/components/home/Challenge";
 import PixelArch from "@/components/home/PixelArch";
 import { Apostrophe } from "@/components/home/marks";
@@ -18,7 +19,7 @@ export default function ChallengePage() {
         <PixelArch className="he-px" />
         <Apostrophe className="he-apo" />
         <div className="he-t">
-          <p className="tag">Challenge CamerTech, saison 1</p>
+          <Image className="he-logo" src="/brand/challenge.jpg" alt="Camer’Tech Challenge, saison 1" width={960} height={503} preload />
           <h1>Sous contrainte, l’Afrique invente.</h1>
           <p>Un hackathon filmé, avec peu de moyens et de vrais défis posés par des entreprises.</p>
           <div className="row">
@@ -42,7 +43,7 @@ export default function ChallengePage() {
       <section className="wrap" aria-labelledby="fin-t">
         <div className="end">
           <div><h2 id="fin-t">Quel défi voulez-vous leur confier ?</h2><p>Un premier échange suffit. Nous préparons le défi avec vous.</p></div>
-          <a className="b b-d" href={mail}>{PARTNER_EMAIL}</a>
+          <a className="b b-d" href={mail}>Proposer un défi</a>
         </div>
       </section>
     </div>

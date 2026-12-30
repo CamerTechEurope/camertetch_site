@@ -15,7 +15,7 @@ export default function HomePage() {
         <Apostrophe className="he-apo" />
         <div className="he-t">
           <h1>La tech africaine rayonne depuis l’Europe.</h1>
-          <p>Camer’Tech Europe réunit les talents tech camerounais et africains : on s’y rencontre, on y apprend, on y construit.</p>
+          <p>Camer’Tech Europe est l’association des talents tech camerounais et africains en Europe. Masterclass, débats en direct et une grande rencontre annuelle à Paris.</p>
           <div className="row">
             <a className="b b-y" href={JOIN_URL} target="_blank" rel="noreferrer">Rejoindre la communauté</a>
             <Link className="b b-o" href="/evenements">Voir les événements</Link>
@@ -33,7 +33,7 @@ export default function HomePage() {
         <div className="pl">
           <Link href="/communaute" className="pc pc-g">
             <h3>Rencontrer la communauté</h3>
-            <p>Des talents tech dans plusieurs grandes villes d’Europe, prêts à s’entraider.</p>
+            <p>Étudiants, ingénieurs et entrepreneurs, dans plusieurs grandes villes d’Europe.</p>
             <span className="pi pi-f" aria-hidden="true">
               {["edson", "etoundi", "nouyep", "elanga"].map((f) => <Image key={f} src={`/images/faces/${f}.jpg`} alt="" width={96} height={120} />)}
             </span>
@@ -47,7 +47,7 @@ export default function HomePage() {
           </Link>
           <Link href="/challenge" className="pc pc-r">
             <h3>Suivre le Challenge</h3>
-            <p>48 heures pour passer d’un vrai problème à une solution qui se vend.</p>
+            <p>Un hackathon filmé : 48 heures pour partir d’un vrai problème et tester une solution.</p>
             <PixelText className="pi pi-p" lines={["48H"]} ink="#ffffff" dust="#E8465A" />
             <span className="go">Découvrir le Challenge</span>
           </Link>

@@ -14,8 +14,8 @@ export default function HomeFooter() {
     <footer className="hx hf">
       <div className="hf-top">
         <div>
-          <h2>Il reste une place pour vous.</h2>
-          <p>Étudiant, ingénieur, entrepreneur ou simplement curieux de la tech : entrez, on vous présente.</p>
+          <h2>Rejoignez Camer’Tech Europe.</h2>
+          <p>Le groupe WhatsApp est ouvert aux étudiants, aux professionnels et aux curieux de la tech.</p>
           <a className="b b-y" href={JOIN_URL} target="_blank" rel="noreferrer">Rejoindre la communauté</a>
         </div>
         <div className="hf-c">

@@ -133,14 +133,14 @@ export default function CamertechConnect({ isHomePreview = false }: { isHomePrev
         >
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
             <Users size={20} style={{ color: "var(--green)", flexShrink: 0 }} />
-            <span style={{ fontFamily: "var(--display)", fontSize: 24, fontWeight: 800, color: "var(--text)", lineHeight: 1 }}>150+</span>
+            <span style={{ fontFamily: "var(--display)", fontSize: 24, fontWeight: 800, color: "var(--text)", lineHeight: 1 }}>300+</span>
             <span style={{ fontSize: 13, color: "var(--muted)", fontWeight: 500 }}>Participants</span>
           </div>
 
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
             <Mic size={20} style={{ color: "var(--yellow)", flexShrink: 0 }} />
             <span style={{ fontFamily: "var(--display)", fontSize: 24, fontWeight: 800, color: "var(--text)", lineHeight: 1 }}>8+</span>
-            <span style={{ fontSize: 13, color: "var(--muted)", fontWeight: 500 }}>Speakers d&apos;élite</span>
+            <span style={{ fontSize: 13, color: "var(--muted)", fontWeight: 500 }}>Intervenants</span>
           </div>
 
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>

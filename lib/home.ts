@@ -15,7 +15,7 @@ export const NAV = [
 export const FIGURES = [
   { n: "2 500+", l: "membres dans la communauté" },
   { n: "1 700+", l: "participants cumulés à nos événements" },
-  { n: "300+", l: "participants à la première édition de Connect" },
+  { n: "300+", l: "participants à la première édition de Connect, en salle et en ligne" },
 ];
 
 /** Bandeau d’ouverture : intervenants et moments de la première édition de Connect. */
@@ -25,7 +25,7 @@ export const FACES = ["elong", "groupe-1", "etoundi", "intervenant", "nouyep", "
 export const CONNECT_DAY = "2027-04-17T09:00:00+02:00";
 
 export const ETAPES = [
-  { tab: "Jour 1", title: "Le problème est-il réel ?", text: "Chaque équipe part à la recherche d’un vrai problème vécu en Afrique, enquête et apporte ses preuves au jury." },
+  { tab: "Jour 1", title: "Le problème est-il réel ?", text: "Les équipes enquêtent sur le terrain, vérifient que le problème existe vraiment et apportent leurs preuves au jury." },
   { tab: "Jour 2", title: "Le prototype tient-il ?", text: "Une première version doit fonctionner, même modeste. Le soir, elle est montrée au jury et aux entreprises partenaires." },
   { tab: "Jour 3", title: "Est-ce que ça se vend ?", text: "Les équipes cherchent leurs premiers acheteurs. Le soir, on connaît les finalistes." },
   { tab: "Finale", title: "Peut-on convaincre une salle ?", text: "Les finalistes défendent leur solution en direct, sur la scène de CamerTech Connect." },
@@ -45,7 +45,7 @@ export const ANNONCES: Annonce[] = [
 
 export const PLACES = [
   { tone: "g", title: "Vous avez un défi", text: "Entreprise ou startup : posez-le. Les équipes s’y attaquent, vous jugez leurs réponses.", gain: "Des solutions et des talents" },
-  { tone: "y", title: "Vous avez un lieu", text: "Coworking, incubateur, résidence : accueillez la maison ou les auditions.", gain: "Un lieu vu à l’écran" },
+  { tone: "y", title: "Vous avez un lieu", text: "Coworking, incubateur, résidence : accueillez les équipes pendant l’épreuve, ou les auditions.", gain: "Un lieu vu à l’écran" },
   { tone: "m", title: "Vous avez du matériel", text: "Caméras, ordinateurs, logiciels : équipez les équipes en situation réelle.", gain: "Une démonstration grandeur nature" },
-  { tone: "r", title: "Vous avez une cause", text: "Fondation, école, institution : dotez un prix ou envoyez un mentor.", gain: "Un impact visible" },
+  { tone: "r", title: "Vous avez une cause", text: "Fondation, école, institution : dotez un prix ou envoyez un mentor.", gain: "Des talents qui repartent plus forts" },
 ] as const;
