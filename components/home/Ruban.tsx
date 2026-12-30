@@ -13,14 +13,14 @@ export default function Ruban() {
   useFrame(box, () => {
     const el = box.current!, it = [...el.querySelectorAll<HTMLElement>(".rub-i")], n = it.length, souris = window.matchMedia("(hover: hover)").matches;
     return (draw.current = (t, dt) => {
-      const w = el.clientWidth, h = el.clientHeight, c = it[0].offsetWidth, pas = c * 0.93, tour = pas * n, k = (Math.PI * 2) / Math.max(w * 0.9, c * 5), A = Math.max(0, (h - c * 1.25) / 2 - 16);
+      const w = el.clientWidth, h = el.clientHeight, c = it[0].offsetWidth, ht = it[0].offsetHeight, pas = c * 0.93, tour = pas * n, k = (Math.PI * 2) / Math.max(w * 0.9, c * 5), A = Math.max(0, (h - ht) / 2 - 16);
       if (!el.dataset.drag) { off.current += vel.current; vel.current *= 0.94; if (!(souris && el.matches(":hover"))) off.current -= dt * 0.03; }
       it.forEach((e, i) => {
         let x = (i * pas + off.current) % tour;
         if (x < -c * 1.2) x += tour;
         if (x > tour - c * 1.2) x -= tour;
         const u = (x + c / 2) * k + t * 0.00025, y = Math.sin(u) * A, r = Math.cos(u) * A * k * (w < 700 ? 28 : 48);
-        e.style.transform = `translate(${x}px,${h / 2 - (c * 1.25) / 2 + y}px) rotate(${r}deg)`;
+        e.style.transform = `translate(${x}px,${h / 2 - (ht) / 2 + y}px) rotate(${r}deg)`;
         e.style.zIndex = String(i % 2 ? 2 : 1);
         e.style.visibility = x > w ? "hidden" : "visible";
       });

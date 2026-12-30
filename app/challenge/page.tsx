@@ -25,8 +25,8 @@ export default function ChallengePage() {
         </dl>
       </div>
       <section className="wrap" aria-labelledby="an-t">
-        <h2 id="an-t">L’annonce en vidéo</h2>
-        <video className="ann-v" controls playsInline preload="none" poster="/video/challenge-ouverture.jpg" aria-label="Annonce du Challenge CamerTech, saison 1"><source src="/video/challenge-annonce.mp4" type="video/mp4" /></video>
+        <h2 id="an-t">Le teaser</h2>
+        <video className="ann-v" controls playsInline preload="none" poster="/video/challenge-ouverture.jpg" aria-label="Teaser du Challenge CamerTech, saison 1"><source src="/video/challenge-teaser-av1.mp4" type='video/mp4; codecs="av01.0.08M.10"' /><source src="/video/challenge-teaser.mp4" type="video/mp4" /></video>
       </section>
       <div className="wrap"><Challenge /></div>
       <section className="wrap" aria-labelledby="fin-t">

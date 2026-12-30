@@ -98,4 +98,5 @@ export const PARTENAIRES: { nom: string; logo: string; w: number; h: number; url
   { nom: "Koala Agency", logo: "koala.svg", w: 1580, h: 650 },
   { nom: "CamWonders", logo: "camwonders.svg", w: 1917, h: 346, url: "https://www.camwonders.com" },
   { nom: "Njanggo", logo: "symbole.png", w: 640, h: 520, url: "https://njanggo.com" },
+  { nom: "Odel Creativ", logo: "odel.svg", w: 979, h: 440, url: "https://patient-room-873296.framer.app/" },
 ];

@@ -16,5 +16,5 @@ export default function Ouverture() {
     io.observe(v);
     return () => { clearTimeout(t); io.disconnect(); v.removeEventListener("ended", fin); };
   }, []);
-  return <video ref={ref} muted playsInline preload="auto" poster="/video/challenge-ouverture.jpg" aria-label="Camer’Tech Challenge, saison 1 : le hackathon, en mars 2027"><source src="/video/challenge-ouverture.mp4" type="video/mp4" /></video>;
+  return <video ref={ref} muted playsInline preload="auto" poster="/video/challenge-ouverture.jpg" aria-label="Camer’Tech Challenge, saison 1 : le hackathon, en mars 2027"><source src="/video/challenge-ouverture-av1.mp4" type='video/mp4; codecs="av01.0.08M.10"' /><source src="/video/challenge-ouverture.mp4" type="video/mp4" /></video>;
 }

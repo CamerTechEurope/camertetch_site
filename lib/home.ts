@@ -7,8 +7,9 @@ export const CONTACT_EMAIL = "contact@camertecheurope.org";
 
 export const EVENT_EMAIL = "evenements.camertecheurope@camertecheurope.org";
 export const TIKTOK = "https://www.tiktok.com/@camertech_europe1";
-/** Appel aux bénévoles : lien du QR code de l’affiche (Canva). */
-export const BENEVOLE_URL = "https://wa.me/33759433396?text=Bonjour%2C%20je%20souhaite%20devenir%20b%C3%A9n%C3%A9vole%20pour%20Camer%27Tech%20%23Connect%202027.%20Pouvez-vous%20me%20donner%20plus%20d%27informations%20%3F";
+/** Formulaire « Rejoindre l’équipe des bénévoles » ; la question rapide passe par WhatsApp (QR code de l’affiche). */
+export const BENEVOLE_URL = "https://forms.gle/7qoKpPYP49FmgTjm8";
+export const BENEVOLE_WA = "https://wa.me/33759433396?text=Bonjour%2C%20je%20souhaite%20devenir%20b%C3%A9n%C3%A9vole%20pour%20Camer%27Tech%20%23Connect%202027.%20Pouvez-vous%20me%20donner%20plus%20d%27informations%20%3F";
 
 export const LINKEDIN = "https://www.linkedin.com/company/camertecheurope/";
 
@@ -60,3 +61,6 @@ export const PLACES = [
 /** Billetterie de Connect 2 : remplacer par le lien du partenaire de billetterie dès qu’il est fourni. */
 export const NJANGGO_URL = "https://njanggo.com";
 export const BILLET_URL = `mailto:${EVENT_EMAIL}?subject=${encodeURIComponent("Réserver mon billet, CamerTech Connect 2027")}&body=${encodeURIComponent("Prénom et nom :\nNombre de places :\n")}`;
+
+/** Agence qui conçoit le site avec l’équipe. */
+export const ODEL_URL = "https://patient-room-873296.framer.app/";

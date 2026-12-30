@@ -10,7 +10,7 @@ const SOCIAL = [
   ["TikTok", "https://www.tiktok.com/@camertech_europe1"],
 ];
 
-/** Pied de page : dernier appel, liens utiles, et le nom en fenêtre sur la communauté (idée reprise de Cut Short, licence MIT). */
+/** Pied de page : dernier appel, liens utiles, et le nom en grand, tout en blanc. */
 export default function HomeFooter() {
   return (
     <footer className="hx hf">
@@ -39,7 +39,7 @@ export default function HomeFooter() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <Recompose src="/brand/camer.png" encre="#fff"><img src="/brand/camer.png" alt="" width={1252} height={313} loading="lazy" /></Recompose>
         <Apostrophe />
-        <Recompose src="/brand/tech.png" encre="#CDEFE2"><span className="hf-t" /></Recompose>
+        <Recompose src="/brand/tech.png" encre="#fff"><span className="hf-t" /></Recompose>
       </div>
       <div className="hf-b"><span>Camer’Tech Europe, association loi 1901</span><Link href="/mentions-legales">Mentions légales</Link></div>
     </footer>

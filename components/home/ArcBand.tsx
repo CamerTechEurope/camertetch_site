@@ -6,9 +6,9 @@ import { reduced, useDrag, useFrame } from "./hooks";
 
 /**
  * Un vrai anneau de photos vu de l’intérieur : petites et de face au centre, elles grandissent et pivotent
- * jusqu’à devenir des trapèzes sur les bords. Même forme sur tous les écrans, seules les tailles changent.
+ * jusqu’à devenir des trapèzes sur les bords. Le regard est placé dans l’anneau : il n’y a donc jamais de vide, les photos entrent et sortent par les bords, coupées net.
  */
-const PAS = Math.PI / 5, LIMITE = 2.32;
+const PAS = Math.PI / 5, LIMITE = 2.4;
 
 export default function ArcBand({ affiches }: { affiches?: { src: string; nom: string; r: number; ouvre: () => void }[] }) {
   const box = useRef<HTMLDivElement>(null), off = useRef(0), vel = useRef(0), draw = useRef<((t: number, dt: number) => void) | null>(null), rayon = useRef(200);
@@ -18,22 +18,19 @@ export default function ArcBand({ affiches }: { affiches?: { src: string; nom: s
     let cle = 0;
     return (draw.current = (_, dt) => {
       const w = el.clientWidth, h = el.clientHeight, R = Math.min(w * (w < 640 ? (affiches ? 0.4 : 0.325) : innerHeight > innerWidth ? 0.25 : 0.2), h * (innerHeight < 560 && w >= 640 ? 0.52 : 0.86));
-      if (R !== cle) { cle = R; rayon.current = R; el.style.setProperty("--cw", `${R * 0.565}px`); el.style.perspective = `${R * 2.36}px`; }
+      if (R !== cle) { cle = R; rayon.current = R; el.style.setProperty("--cw", `${R * 0.565}px`); el.style.perspective = `${R * 1.92}px`; }
       if (!el.dataset.drag) {
         off.current += vel.current;
         vel.current *= 0.93;
         if (!(souris && el.matches(":hover"))) off.current -= dt * 0.00011;
       }
-      // Écran large et bas : l’anneau n’atteint pas les bords, on s’arrête avant les photos vues de profil.
-      const fin = w >= 640 && R < w * 0.17 ? 1.95 : LIMITE;
       items.forEach((it, i) => {
         let a = (i * PAS + off.current) % turn;
         if (a > turn / 2) a -= turn;
         if (a < -turn / 2) a += turn;
         const b = Math.abs(a);
-        it.style.visibility = b < fin ? "visible" : "hidden";
-        if (b >= fin) return;
-        it.style.opacity = String(Math.min(1, (fin - b) / 0.14));
+        it.style.visibility = b < LIMITE ? "visible" : "hidden";
+        if (b >= LIMITE) return;
         it.style.transform = `translate3d(${Math.sin(a) * R}px,0,${(1 - Math.cos(a)) * R}px) rotateY(${-a}rad)`;
       });
     });
