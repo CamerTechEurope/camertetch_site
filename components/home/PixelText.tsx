@@ -1,11 +1,11 @@
 "use client";
 import { useRef } from "react";
-import { fit, noise, useFrame } from "./hooks";
+import { fit, noise, observe, useFrame } from "./hooks";
 
 /** Mot écrit en carrés. Les carrés se dispersent autour du curseur puis reprennent leur place. */
 export default function PixelText({ lines, ink, dust, className }: { lines: readonly string[]; ink: string; dust: string; className?: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
-  useFrame(ref, () => {
+  useFrame(ref, (fin) => {
     const c = ref.current!;
     let x!: CanvasRenderingContext2D, w = 0, h = 0, g = 6, mx = -999, my = -999, tick = 0;
     let cells: { x: number; y: number; on: boolean; n: number }[] = [];
@@ -30,19 +30,18 @@ export default function PixelText({ lines, ink, dust, className }: { lines: read
       }
     };
     build();
-    document.fonts?.ready.then(build);
-    const ro = new ResizeObserver(build);
-    ro.observe(c);
+    document.fonts?.ready.then(() => { if (!fin.aborted) build(); });
+    observe(c, build, fin);
     const host = c.closest("a") ?? c;
-    host.addEventListener("pointermove", (e) => { const b = c.getBoundingClientRect(); mx = (e as PointerEvent).clientX - b.left; my = (e as PointerEvent).clientY - b.top; });
-    host.addEventListener("pointerleave", () => { mx = my = -999; });
+    host.addEventListener("pointermove", (e) => { const b = c.getBoundingClientRect(); mx = (e as PointerEvent).clientX - b.left; my = (e as PointerEvent).clientY - b.top; }, { signal: fin });
+    host.addEventListener("pointerleave", () => { mx = my = -999; }, { signal: fin });
     return (t) => {
       if (tick++ % 2) return;
       x.clearRect(0, 0, w, h);
       for (const p of cells) {
         const dx = p.x - mx, dy = p.y - my, r = Math.hypot(dx, dy), f = Math.max(0, 1 - r / (w * 0.22));
         const k = p.on ? 1 : 0.35 + 0.65 * Math.abs(Math.sin(t / 1600 + p.n * 40));
-        const s = (g - 1) * (p.on ? 1 - f * 0.45 : k * 0.9);
+        const s = g * 0.86 * (p.on ? 1 - f * 0.45 : k * 0.9);
         x.fillStyle = p.on ? ink : dust;
         x.fillRect(p.x + (dx / (r || 1)) * f * g * 3 + (g - s) / 2, p.y + (dy / (r || 1)) * f * g * 3 + (g - s) / 2, s, s);
       }

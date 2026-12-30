@@ -1,60 +1,39 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import Media from "@/components/sections/Media";
-import { ArrowLeft, MessageCircle } from "lucide-react";
+import Image from "next/image";
+import Banniere from "@/components/home/Banniere";
+import { Pix } from "@/components/home/marks";
+import { DEBATS } from "@/lib/contenu";
+import { LINKEDIN, TIKTOK } from "@/lib/home";
 
 export const metadata: Metadata = {
-  title: "Médiathèque & Affiches Officielles — Camer'Tech Europe",
-  description:
-    "Consultez les affiches officielles des événements, replays de masterclasses et rétrospectives de Camer'Tech Europe.",
-  openGraph: {
-    title: "Médiathèque & Affiches Officielles — Camer'Tech Europe",
-    description:
-      "Affiches, replays de conférences et documentation visuelle de la communauté tech camerounaise en Europe.",
-    url: "https://camertech-europe.com/media",
-  },
+  title: "Médias, débats et presse | Camer’Tech Europe",
+  description: "Camer’Tech Talk en direct chaque dimanche, débats ouverts, photos des rencontres et articles de presse.",
 };
 
-export default function MediaPage() {
+export default function Page() {
   return (
-    <div style={{ paddingTop: "5rem" }}>
-      {/* En-tête de navigation autonome */}
-      <div className="ct" style={{ padding: "1.5rem 2rem 0" }}>
-        <Link
-          href="/"
-          className="btn btn-o"
-          style={{ display: "inline-flex", alignItems: "center", gap: 8, fontSize: 13, padding: "0.45rem 0.9rem" }}
-        >
-          <ArrowLeft size={15} /> Retour à l&apos;accueil
-        </Link>
-      </div>
-
-      {/* Section autonome complète */}
-      <Media />
-
-      {/* Bandeau d'action dédié */}
-      <section style={{ padding: "3rem 2rem 6rem", background: "var(--bg)" }}>
-        <div className="ct" style={{ textAlign: "center" }}>
-          <h3 style={{ fontFamily: "var(--display)", fontSize: "1.8rem", fontWeight: 800, marginBottom: "0.75rem" }}>
-            Suivez tous nos contenus en <span className="g">temps réel.</span>
-          </h3>
-          <p style={{ color: "var(--muted)", maxWidth: 520, margin: "0 auto 1.75rem", fontSize: 15 }}>
-            Rejoignez notre chaîne d&apos;information et notre communauté WhatsApp pour recevoir les annonces et supports avant tout le monde.
-          </p>
-          <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
-            <a
-              href="https://chat.whatsapp.com/JMfCwBhvTElKcznb1qyH6S?s=cl&p=i&ilr=4&iam=0"
-              target="_blank"
-              rel="noreferrer"
-              className="btn btn-p"
-            >
-              <MessageCircle size={16} /> Rejoindre le groupe WhatsApp
-            </a>
-            <Link href="/linkedin" className="btn btn-o">
-              Consulter nos posts LinkedIn
-            </Link>
+    <div className="hx">
+      <Banniere motif="signal" className="ban-r" titre="Des débats sans langue de bois." texte="Camer’Tech Talk, c’est un sujet qui divise, quatre invités et vous, en direct chaque dimanche sur TikTok."
+        actions={<><a className="b b-y" href={TIKTOK} target="_blank" rel="noreferrer">Suivre le direct</a><a className="b b-o" href={LINKEDIN} target="_blank" rel="noreferrer">Nos actualités sur LinkedIn</a></>}>
+        <div className="fil" tabIndex={0} role="group" aria-label="Affiches des débats, à faire défiler">
+          <div className="fil-in">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0Q50 100 100 0" vectorEffect="non-scaling-stroke" /></svg>
+            {DEBATS.map((d, i) => {
+              const u = (i + 0.5) / DEBATS.length;
+              return <figure key={d.image} style={{ "--y": `${(4 * u * (1 - u) * 50).toFixed(1)}px`, "--r": `${[-3, 2, -1.5, 3, -2][i]}deg` } as React.CSSProperties}><Image src={`/images/${d.image}.jpg`} alt="" width={d.w} height={d.h} sizes="420px" draggable={false} /><figcaption><b>{d.titre}</b>{d.genre}</figcaption></figure>;
+            })}
           </div>
         </div>
+      </Banniere>
+      <section className="wrap" id="presse" aria-labelledby="ps-t">
+        <div className="pre">
+          <Image src="/images/vie/presse.jpg" alt="Une de L’universitaire du 31 mars 2026, consacrée à CamerTech Connect" width={706} height={1000} sizes="(max-width: 900px) 88vw, 420px" />
+          <div><Pix i="journal" /><h2 id="ps-t">À la une de L’universitaire</h2><blockquote>« La diaspora camerounaise en première ligne pour bâtir l’avenir numérique africain »</blockquote><p>Hebdomadaire camerounais, numéro 82, 31 mars 2026.</p><a className="b b-d" href="/images/vie/presse.jpg" target="_blank">Agrandir la une</a></div>
+        </div>
+      </section>
+      <section className="wrap" aria-labelledby="al-t">
+        <h2 id="al-t">L’album de Connect</h2>
+        <div className="mur mur-a">{["04", "02", "06", "03", "public", "intervention"].map((n) => <figure key={n}><Image src={`/images/connect/${n}.jpg`} alt="" fill sizes="(max-width: 900px) 92vw, 640px" /></figure>)}</div>
       </section>
     </div>
   );

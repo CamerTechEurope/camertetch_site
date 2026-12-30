@@ -11,7 +11,7 @@ export default function Challenge() {
   return (
     <section className="ch" aria-labelledby="ch-t">
       <div className="ch-l">
-        <h2 id="ch-t">48 heures, trois épreuves, une finale</h2>
+        <h2 id="ch-t">72 heures, trois épreuves, une finale</h2>
         <p>À chaque étape, le jury tranche. Choisissez un moment pour voir ce qui s’y joue.</p>
       </div>
       <div className="ch-r">

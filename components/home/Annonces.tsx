@@ -3,11 +3,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import { ANNONCES, CONNECT_DAY, type Annonce } from "@/lib/home";
-import { Apostrophe } from "./marks";
+import Apostrophe from "./Apostrophe";
+import { jour } from "./Compte";
 
 const none = () => () => {};
-/** Numéro du jour, à l’heure de Paris. */
-const jour = (d: Date) => Date.parse(new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris" }).format(d)) / 864e5;
+
+
 const today = () => jour(new Date());
 
 /** À la une : une annonce en grand, deux à côté. Les annonces périmées disparaissent d’elles-mêmes. */

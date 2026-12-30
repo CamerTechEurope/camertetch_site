@@ -2,12 +2,9 @@ import type { Metadata } from "next";
 import { Bricolage_Grotesque, DM_Sans } from "next/font/google";
 import "./globals.css";
 import "./home.css";
-import Navbar from "@/components/layout/Navbar";
-import Footer from "@/components/layout/Footer";
-import Shell from "@/components/layout/Shell";
+import "./pages.css";
 import HomeNav from "@/components/home/HomeNav";
 import HomeFooter from "@/components/home/HomeFooter";
-import ThemeProvider from "@/components/layout/ThemeProvider";
 
 const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
@@ -24,9 +21,9 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Camer'Tech Europe — Connecter les talents. Construire l'impact.",
+  title: "Camer’Tech Europe, la communauté tech camerounaise et africaine en Europe",
   description:
-    "Communauté des talents tech camerounais en Europe. Étudiants, développeurs, data engineers, entrepreneurs connectés autour des opportunités.",
+    "L’association des talents tech camerounais et africains en Europe : masterclass, débats en direct, CamerTech Connect et le Challenge.",
   keywords: [
     "diaspora tech camerounaise",
     "communauté tech africaine Europe",
@@ -38,7 +35,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Camer'Tech Europe",
     description: "La communauté des talents tech camerounais en Europe.",
-    url: "https://camertech-europe.com",
+    url: "https://camertecheurope.org",
     siteName: "Camer'Tech Europe",
     locale: "fr_FR",
     type: "website",
@@ -62,30 +59,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" data-theme="light" suppressHydrationWarning>
+    <html lang="fr" data-theme="light">
       <body className={`${bricolage.variable} ${dmSans.variable}`}>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function() {
-                try {
-                  var saved = localStorage.getItem('ct-theme');
-                  var isDark = saved === 'dark';
-                  var t = isDark ? 'dark' : 'light';
-                  document.documentElement.setAttribute('data-theme', t);
-                  if (isDark) {
-                    document.documentElement.classList.add('dark');
-                  } else {
-                    document.documentElement.classList.remove('dark');
-                  }
-                } catch(e) {}
-              })();
-            `,
-          }}
-        />
-        <ThemeProvider>
-          <Shell nav={<HomeNav />} footer={<HomeFooter />} oldNav={<Navbar />} oldFooter={<Footer />}>{children}</Shell>
-        </ThemeProvider>
+        <HomeNav />
+        <main id="contenu">{children}</main>
+        <HomeFooter />
       </body>
     </html>
   );

@@ -2,31 +2,32 @@ import Image from "next/image";
 import Link from "next/link";
 import Annonces from "@/components/home/Annonces";
 import ArcBand from "@/components/home/ArcBand";
-import PixelArch from "@/components/home/PixelArch";
+import Accroche from "@/components/home/Accroche";
+import Apostrophe from "@/components/home/Apostrophe";
+import Mosaic from "@/components/home/Mosaic";
 import PixelText from "@/components/home/PixelText";
-import { Apostrophe, Arch } from "@/components/home/marks";
-import { FIGURES, JOIN_URL } from "@/lib/home";
+import { Arch } from "@/components/home/marks";
+import { ACCROCHES, FIGURES, JOIN_URL } from "@/lib/home";
 
 export default function HomePage() {
   return (
     <div className="hx">
-      <section className="he">
-        <PixelArch className="he-px" />
+      <section className="he he-1" data-mosaique>
+        <Mosaic motif="arche" className="he-px" />
         <Apostrophe className="he-apo" />
         <div className="he-t">
-          <h1>La tech africaine rayonne depuis l’Europe.</h1>
-          <p>Camer’Tech Europe est l’association des talents tech camerounais et africains en Europe. Masterclass, débats en direct et une grande rencontre annuelle à Paris.</p>
-          <div className="row">
-            <a className="b b-y" href={JOIN_URL} target="_blank" rel="noreferrer">Rejoindre la communauté</a>
+          <div data-calme><Accroche phrases={ACCROCHES} /></div>
+          <p data-calme>Camer’Tech Europe est l’association des talents tech camerounais et africains en Europe.</p>
+          <div className="row" data-calme>
+            <a className="b b-y" href={JOIN_URL} target="_blank" rel="noreferrer">Rejoindre<span className="lg">&nbsp;la communauté</span></a>
             <Link className="b b-o" href="/evenements">Voir les événements</Link>
           </div>
         </div>
         <ArcBand />
+        <dl className="fi" data-calme>
+          {FIGURES.map((f) => <div key={f.n}><dt>{f.l}</dt><dd>{f.n}</dd></div>)}
+        </dl>
       </section>
-
-      <dl className="fi">
-        {FIGURES.map((f) => <div key={f.n}><dt>{f.l}</dt><dd>{f.n}</dd></div>)}
-      </dl>
 
       <section className="wrap" aria-labelledby="pl-t">
         <h2 id="pl-t">Par où voulez-vous commencer ?</h2>
@@ -35,7 +36,7 @@ export default function HomePage() {
             <h3>Rencontrer la communauté</h3>
             <p>Étudiants, ingénieurs et entrepreneurs, dans plusieurs grandes villes d’Europe.</p>
             <span className="pi pi-f" aria-hidden="true">
-              {["edson", "etoundi", "nouyep", "elanga"].map((f) => <Image key={f} src={`/images/faces/${f}.jpg`} alt="" width={96} height={120} />)}
+              {["edson", "etoundi", "yepmo", "elanga"].map((f) => <Image key={f} src={`/images/faces/${f}.jpg`} alt="" width={96} height={120} />)}
             </span>
             <span className="go">Voir la communauté</span>
           </Link>
@@ -47,8 +48,8 @@ export default function HomePage() {
           </Link>
           <Link href="/challenge" className="pc pc-r">
             <h3>Suivre le Challenge</h3>
-            <p>Un hackathon filmé : 48 heures pour partir d’un vrai problème et tester une solution.</p>
-            <PixelText className="pi pi-p" lines={["48H"]} ink="#ffffff" dust="#E8465A" />
+            <p>Un hackathon filmé : 72 heures pour partir d’un vrai problème et tester une solution.</p>
+            <PixelText className="pi pi-p" lines={["72H"]} ink="#ffffff" dust="#E8465A" />
             <span className="go">Découvrir le Challenge</span>
           </Link>
           <Link href="/partenaires" className="pc pc-m">

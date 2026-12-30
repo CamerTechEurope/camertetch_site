@@ -1,90 +1,57 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import Events from "@/components/sections/Events";
-import { ArrowLeft, MessageCircle } from "lucide-react";
+import Banniere from "@/components/home/Banniere";
+import Compte from "@/components/home/Compte";
+import { Pix } from "@/components/home/marks";
+import { FORMATS } from "@/lib/contenu";
+import { JOIN_URL } from "@/lib/home";
 
 export const metadata: Metadata = {
-  title: "Événements & Formats d'Excellence — Camer'Tech Europe",
-  description:
-    "Découvrez les événements de Camer'Tech Europe : Back to School 2026 à Paris et Lyon, CamerTech Connect (CTC) et nos masterclasses d'élite.",
-  openGraph: {
-    title: "Événements & Formats d'Excellence — Camer'Tech Europe",
-    description:
-      "Des formats pensés pour accélérer la trajectoire des talents tech de la diaspora.",
-    url: "https://camertech-europe.com/evenements",
-  },
+  title: "Événements | Camer’Tech Europe",
+  description: "CamerTech Connect le 17 avril 2027 à Paris, masterclass en ligne, débats en direct, Back to School : tous nos rendez-vous.",
 };
 
-export default function EvenementsPage() {
+const PASSE = [
+  { src: "connect/02", t: "Connect, première édition", q: "Mars 2026, Paris" },
+  { src: "vie/bts-groupe", t: "Back to School", q: "Octobre 2026, Lyon" },
+  { src: "vie/bts-salon", t: "On refait le monde", q: "Octobre 2026, Lyon" },
+  { src: "connect/06", t: "Remise des attestations", q: "Mars 2026, Paris" },
+];
+
+export default function Page() {
   return (
-    <div style={{ paddingTop: "5rem" }}>
-      {/* Fil d'Ariane sobre & accès direct */}
-      <div className="ct" style={{ padding: "1.5rem 2rem 0" }}>
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 16 }}>
-          <Link
-            href="/"
-            className="btn btn-o"
-            style={{ display: "inline-flex", alignItems: "center", gap: 8, fontSize: 13, padding: "0.45rem 0.9rem" }}
-          >
-            <ArrowLeft size={15} /> Retour à l&apos;accueil
-          </Link>
+    <div className="hx">
+      <Banniere motif="ondes" className="ban-g" titre="Se retrouver, en ligne et en vrai." texte="Une grande rencontre à Paris, des masterclass toute l’année, un débat en direct chaque dimanche."
+        actions={<><a className="b b-y" href={JOIN_URL} target="_blank" rel="noreferrer">Recevoir les invitations</a><a className="b b-o" href="#formats">Voir les formats</a></>}>
+        <Link href="/camertech-connect" className="bil">
+          <span className="bil-h"><b>17</b><span>avril<br />2027</span></span>
+          <strong>CamerTech Connect</strong>
+          <span>Maison de la Chimie, Paris</span>
+          <Compte />
+          <span className="go">Découvrir Connect</span>
+        </Link>
+      </Banniere>
 
-          <div style={{ display: "flex", gap: "1.5rem", alignItems: "center", flexWrap: "wrap" }}>
-            <Link
-              href="/evenements/back-to-school"
-              style={{ fontSize: 13.5, fontWeight: 500, color: "var(--muted)", textDecoration: "none" }}
-              className="hover:text-[var(--green)]"
-            >
-              Back to school
+      <section className="wrap" id="formats" aria-labelledby="fo-t">
+        <h2 id="fo-t">Choisissez votre rendez-vous</h2>
+        <div className="pl">
+          {FORMATS.map((f) => (
+            <Link key={f.titre} href={f.href} className={`pc pc-${f.ton}`}>
+              <h3>{f.titre}</h3><p><b>{f.quand}</b><br />{f.texte}</p>
+              <span className="pi"><Pix i={f.icone} /></span>
+              <span className="go">{f.lien}</span>
             </Link>
-            <Link
-              href="/camertech-connect"
-              style={{ fontSize: 13.5, fontWeight: 500, color: "var(--muted)", textDecoration: "none" }}
-              className="hover:text-[var(--green)]"
-            >
-              CTC
-            </Link>
-            <Link
-              href="/evenements#formats"
-              style={{ fontSize: 13.5, fontWeight: 500, color: "var(--muted)", textDecoration: "none" }}
-              className="hover:text-[var(--green)]"
-            >
-              En ligne
-            </Link>
-          </div>
+          ))}
         </div>
-      </div>
+      </section>
 
-      {/* Tous les formats d'événements */}
-      <Events />
-
-      {/* Appel pour proposer une intervention */}
-      <section style={{ padding: "3rem 2rem 6rem", background: "var(--bg)" }}>
-        <div className="ct" style={{ textAlign: "center" }}>
-          <div className="label">Interventions &amp; Partage</div>
-          <h3 style={{ fontFamily: "var(--display)", fontSize: "1.8rem", fontWeight: 800, marginBottom: "0.75rem" }}>
-            Envie d&apos;intervenir ou de <span className="g">proposer un sujet ?</span>
-          </h3>
-          <p style={{ color: "var(--muted)", maxWidth: 520, margin: "0 auto 1.75rem", fontSize: 15 }}>
-            Partagez votre expertise en IA, Cloud, Cybersécurité ou entrepreneuriat avec toute la communauté.
-          </p>
-          <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
-            <a
-              href="mailto:evenements.camertecheurope@camertecheurope.org?subject=Proposition%20Intervention%20-%20Camer'Tech%20Europe"
-              className="btn btn-p"
-            >
-              Proposer un sujet ou intervenir
-            </a>
-            <a
-              href="https://chat.whatsapp.com/JMfCwBhvTElKcznb1qyH6S?s=cl&p=i&ilr=4&iam=0"
-              target="_blank"
-              rel="noreferrer"
-              className="btn btn-o"
-            >
-              <MessageCircle size={16} /> Rejoindre le groupe WhatsApp
-            </a>
-          </div>
+      <section className="wrap" aria-labelledby="pa-t">
+        <h2 id="pa-t">Cette année, on y était</h2>
+        <div className="mur">
+          {PASSE.map((p) => <figure key={p.src}><Image src={`/images/${p.src}.jpg`} alt="" fill sizes="(max-width: 900px) 92vw, 640px" /><figcaption><b>{p.t}</b>{p.q}</figcaption></figure>)}
         </div>
+        <p className="suite"><Link className="go" href="/about#annee">Revoir toute l’année 2026, mois par mois</Link></p>
       </section>
     </div>
   );

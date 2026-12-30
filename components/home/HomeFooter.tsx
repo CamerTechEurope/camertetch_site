@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { CONTACT_EMAIL, JOIN_URL, NAV, PARTNER_EMAIL } from "@/lib/home";
-import { Apostrophe } from "./marks";
+import Apostrophe from "./Apostrophe";
 
 const SOCIAL = [
   ["LinkedIn", "https://www.linkedin.com/company/camertecheurope/"],

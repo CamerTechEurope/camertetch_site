@@ -1,61 +1,48 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import CamertechConnect from "@/components/sections/CamertechConnect";
-import { ArrowLeft, MessageCircle } from "lucide-react";
+import Banniere from "@/components/home/Banniere";
+import Compte from "@/components/home/Compte";
+import { Pix } from "@/components/home/marks";
+import { INVITES } from "@/lib/contenu";
+import { JOIN_URL, PARTNER_EMAIL } from "@/lib/home";
+import type { Icone } from "@/lib/pixels";
 
 export const metadata: Metadata = {
-  title: "CamerTech Connect (CTC) — L'Événement Phare à Paris",
-  description:
-    "CamerTech Connect est la grande rencontre annuelle de la diaspora tech camerounaise à Paris. Plus de 300 participants à la première édition, en salle et en ligne.",
-  openGraph: {
-    title: "CamerTech Connect (CTC) — Édition Annuelle à Paris",
-    description:
-      "La diaspora camerounaise dans la tech : opportunités, parcours et impact.",
-    url: "https://camertech-europe.com/camertech-connect",
-  },
+  title: "CamerTech Connect, 17 avril 2027 à Paris | Camer’Tech Europe",
+  description: "La grande rencontre annuelle de la tech camerounaise et africaine en Europe : conférences, exposants et finale du Challenge en direct, à la Maison de la Chimie.",
 };
 
-export default function CamertechConnectPage() {
+const JOUR: { i: Icone; t: string; x: string }[] = [
+  { i: "micro", t: "Des conférences", x: "Des parcours et des expertises, racontés par ceux qui les vivent." },
+  { i: "communaute", t: "Des exposants", x: "Entreprises, startups et associations à rencontrer sur leurs stands." },
+  { i: "trophee", t: "La finale du Challenge", x: "Les équipes finalistes défendent leur solution en direct sur scène." },
+];
+
+export default function Page() {
   return (
-    <div style={{ paddingTop: "5rem" }}>
-      {/* En-tête de navigation autonome & fil d'Ariane */}
-      <div className="ct" style={{ padding: "1.5rem 2rem 0", display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
-        <Link
-          href="/evenements"
-          className="btn btn-o"
-          style={{ display: "inline-flex", alignItems: "center", gap: 8, fontSize: 13, padding: "0.45rem 0.9rem" }}
-        >
-          <ArrowLeft size={15} /> Retour aux événements
-        </Link>
-        <span style={{ fontSize: 13, color: "var(--muted)" }}>/ Événement annuel CamerTech Connect</span>
-      </div>
-
-      {/* Section autonome complète */}
-      <CamertechConnect />
-
-      {/* Bandeau d'action dédié */}
-      <section style={{ padding: "3rem 2rem 6rem", background: "var(--bg2)" }}>
-        <div className="ct" style={{ textAlign: "center" }}>
-          <h3 style={{ fontFamily: "var(--display)", fontSize: "1.8rem", fontWeight: 800, marginBottom: "0.75rem" }}>
-            Ne manquez pas la prochaine <span className="g">édition de CTC.</span>
-          </h3>
-          <p style={{ color: "var(--muted)", maxWidth: 520, margin: "0 auto 1.75rem", fontSize: 15 }}>
-            Les places pour CamerTech Connect sont limitées. Rejoignez le groupe pour recevoir les pré-inscriptions en avant-première.
-          </p>
-          <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
-            <a
-              href="https://chat.whatsapp.com/JMfCwBhvTElKcznb1qyH6S?s=cl&p=i&ilr=4&iam=0"
-              target="_blank"
-              rel="noreferrer"
-              className="btn btn-p"
-            >
-              <MessageCircle size={16} /> Réserver ma place via WhatsApp
-            </a>
-            <Link href="/communaute" className="btn btn-o">
-              Découvrir les membres de la communauté
-            </Link>
+    <div className="hx">
+      <Banniere motif="cameroun" className="ban-g ban-c" titre="CamerTech Connect revient à Paris." texte={<><b>Samedi 17 avril 2027, Maison de la Chimie.</b> La grande rencontre annuelle de la tech camerounaise et africaine en Europe.</>}
+        avant={<Compte />}
+        actions={<><a className="b b-y" href={JOIN_URL} target="_blank" rel="noreferrer">Être prévenu des inscriptions</a><a className="b b-o" href={`mailto:${PARTNER_EMAIL}?subject=${encodeURIComponent("Exposer à CamerTech Connect")}`}>Exposer ou soutenir</a></>} />
+      <section className="wrap" aria-labelledby="jo-t">
+        <h2 id="jo-t">Une journée, trois temps forts</h2>
+        <div className="qt qt-3">{JOUR.map((p) => <div key={p.t}><Pix i={p.i} /><h3>{p.t}</h3><p>{p.x}</p></div>)}</div>
+        <p className="suite"><Link className="go" href="/challenge">Comprendre le Challenge</Link></p>
+      </section>
+      <section className="wrap" aria-labelledby="e1-t">
+        <div className="e1">
+          <div className="e1-x">
+            <h2 id="e1-t">La première édition, en vrai</h2>
+            <p>Le 28 mars 2026, plus de 300 personnes se sont retrouvées à Paris et en ligne.</p>
+            <Link className="go" href="/media#presse">Lire ce qu’en dit la presse</Link>
           </div>
+          <video controls preload="none" playsInline poster="/images/connect/04.jpg" aria-label="Images de la première édition de CamerTech Connect"><source src="/images/connect/video.mp4" type="video/mp4" /></video>
         </div>
+      </section>
+      <section className="wrap" aria-labelledby="iv-t">
+        <h2 id="iv-t">Ils ont ouvert la voie</h2>
+        <div className="gens">{INVITES.map((g) => <figure key={g.id}><Image src={`/images/portraits/${g.id}.jpg`} alt="" width={480} height={600} sizes="(max-width: 620px) 46vw, 300px" /><figcaption><b>{g.nom}</b>{g.role}</figcaption></figure>)}</div>
       </section>
     </div>
   );
