@@ -1,14 +1,11 @@
-import type { Metadata } from "next";
-import Image from "next/image";
+import Image from "@/components/home/Photo";
 import Banniere from "@/components/home/Banniere";
 import { Pix } from "@/components/home/marks";
 import { WHATSAPP } from "@/lib/home";
 import type { Icone } from "@/lib/pixels";
+import { fiche } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Back to School, l’accueil des nouveaux arrivants | Camer’Tech Europe",
-  description: "Chaque rentrée, Camer’Tech Europe accueille les étudiants et jeunes professionnels qui arrivent en France. Retour sur l’édition 2026 à Paris et Lyon.",
-};
+export const metadata = fiche("/evenements/back-to-school", "Back to School, l’accueil des nouveaux arrivants | Camer’Tech Europe", "Chaque rentrée, Camer’Tech Europe accueille les étudiants et jeunes professionnels qui arrivent en France. Retour sur l’édition 2026 à Paris et Lyon.");
 
 const PROG: { i: Icone; t: string; x: string }[] = [
   { i: "terre", t: "Une balade", x: "Découvrir la ville à pied." },

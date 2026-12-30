@@ -1,16 +1,13 @@
-import type { Metadata } from "next";
-import Image from "next/image";
+import Image from "@/components/home/Photo";
 import Link from "next/link";
 import Annee from "@/components/home/Annee";
 import Apostrophe from "@/components/home/Apostrophe";
 import Carte from "@/components/home/Carte";
 import Mosaic from "@/components/home/Mosaic";
 import { JOIN_URL } from "@/lib/home";
+import { fiche } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "L’association | Camer’Tech Europe",
-  description: "Camer’Tech Europe est une association loi 1901 qui relie les talents tech camerounais et africains en Europe. Notre raison d’être et notre année 2026.",
-};
+export const metadata = fiche("/about", "L’association | Camer’Tech Europe", "Camer’Tech Europe est une association loi 1901 qui relie les talents tech camerounais et africains en Europe. Notre raison d’être et notre année 2026.");
 
 const FAIRE = [
   { t: "Relier", x: "Étudiants, salariés, fondateurs.", c: "g" },

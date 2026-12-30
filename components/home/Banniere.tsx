@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/home/Photo";
 import type { ReactNode } from "react";
 import Accroche from "./Accroche";
 import Apostrophe from "./Apostrophe";

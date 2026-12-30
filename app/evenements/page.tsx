@@ -1,5 +1,4 @@
-import type { Metadata } from "next";
-import Image from "next/image";
+import Image from "@/components/home/Photo";
 import Link from "next/link";
 import Apostrophe from "@/components/home/Apostrophe";
 import Compte from "@/components/home/Compte";
@@ -7,11 +6,9 @@ import Flottants from "@/components/home/Flottants";
 import Mosaic from "@/components/home/Mosaic";
 import PixelText from "@/components/home/PixelText";
 import { EVENT_EMAIL } from "@/lib/home";
+import { fiche } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Événements | Camer’Tech Europe",
-  description: "CamerTech Connect le 17 avril 2027 à Paris, masterclass en ligne, débats en direct, Back to School : tous nos rendez-vous.",
-};
+export const metadata = fiche("/evenements", "Événements | Camer’Tech Europe", "CamerTech Connect le 17 avril 2027 à Paris, masterclass en ligne, débats en direct, Back to School : tous nos rendez-vous.");
 
 const PASSE = [
   { src: "connect/02", t: "Connect, première édition", q: "Mars 2026, Paris" },

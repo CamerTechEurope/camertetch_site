@@ -1,14 +1,11 @@
-import type { Metadata } from "next";
-import Image from "next/image";
+import Image from "@/components/home/Photo";
 import Link from "next/link";
 import Compte from "@/components/home/Compte";
 import LogoConnect from "@/components/home/LogoConnect";
 import Mosaic from "@/components/home/Mosaic";
+import { fiche } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "CamerTech Connect, les deux éditions | Camer’Tech Europe",
-  description: "La grande rencontre annuelle de la tech camerounaise et africaine en Europe. Deuxième édition le 17 avril 2027 à Paris ; retour sur la première, le 28 mars 2026.",
-};
+export const metadata = fiche("/camertech-connect", "CamerTech Connect, les deux éditions | Camer’Tech Europe", "La grande rencontre annuelle de la tech camerounaise et africaine en Europe. Deuxième édition le 17 avril 2027 à Paris ; retour sur la première, le 28 mars 2026.", "/og/connect.jpg");
 
 export default function Page() {
   return (

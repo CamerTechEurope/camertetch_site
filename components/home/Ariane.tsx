@@ -3,10 +3,10 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 
 const PAGES: Record<string, [string, string?]> = {
-  "/about": ["L’association"], "/mission": ["Notre mission", "/about"], "/evenements": ["Événements"], "/evenements/back-to-school": ["Back to School", "/evenements"],
+  "/about": ["L’association"], "/evenements": ["Événements"], "/evenements/back-to-school": ["Back to School", "/evenements"],
   "/camertech-connect": ["CamerTech Connect", "/evenements"], "/camertech-connect/edition-1": ["Première édition", "/camertech-connect"], "/camertech-connect/edition-2": ["Deuxième édition", "/camertech-connect"],
   "/masterclass": ["Masterclass"], "/challenge": ["Challenge"], "/communaute": ["Communauté"], "/ambassadeurs": ["Ambassadeurs", "/communaute"], "/benevole": ["Devenir bénévole", "/communaute"],
-  "/media": ["Médias"], "/partenaires": ["Partenaires"], "/mentions-legales": ["Mentions légales"], "/linkedin": ["LinkedIn", "/communaute"],
+  "/media": ["Médias"], "/partenaires": ["Partenaires"], "/mentions-legales": ["Mentions légales"],
 };
 
 /** Où l’on est, et comment revenir. Absent de l’accueil. */

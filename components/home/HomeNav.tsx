@@ -1,7 +1,7 @@
 "use client";
 import Apostrophe from "./Apostrophe";
 import Recompose from "./Recompose";
-import Image from "next/image";
+import Image from "@/components/home/Photo";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";

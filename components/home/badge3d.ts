@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import charge from "@/lib/images";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 
 export type Porteur = { nom: string; role: string; lieu?: string; photo?: string; numero: string; dos?: string };
@@ -32,7 +33,7 @@ function ajuste(x: CanvasRenderingContext2D, t: string, max: number, taille: num
 }
 
 async function recto(p: Porteur, titre: string, corps: string) {
-  const { c, x } = toile(TW, TH), [logo, photo] = await Promise.all([image("/brand/logo-horizontal-clair.svg"), p.photo ? image(p.photo) : null]);
+  const { c, x } = toile(TW, TH), [logo, photo] = await Promise.all([image("/brand/logo-horizontal-clair.svg"), p.photo ? image(charge({ src: p.photo, width: 640 })) : null]);
   x.fillStyle = "#fff"; x.fillRect(0, 0, TW, TH);
   const h1 = TH * 0.22, g = x.createLinearGradient(0, 0, TW, h1);
   g.addColorStop(0, "#00805F"); g.addColorStop(1, "#004434"); x.fillStyle = g; x.fillRect(0, 0, TW, h1);
@@ -182,10 +183,10 @@ class Badge {
   }
 }
 
-/** Monte la scène dans `box`. Renvoie de quoi la démonter. */
-export async function scene(box: HTMLElement, porteurs: Porteur[], fixe: boolean) {
-  const gl = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: "high-performance" });
-  gl.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); gl.toneMapping = THREE.NoToneMapping;
+/** Monte la scène dans `box`. Renvoie de quoi la démonter. Sans puce graphique, échoue et laisse le badge simple, sauf si la personne l’a touché (`voulu`). */
+export async function scene(box: HTMLElement, porteurs: Porteur[], fixe: boolean, voulu = false) {
+  const gl = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: "high-performance", failIfMajorPerformanceCaveat: !voulu });
+  const net = Math.min(devicePixelRatio || 1, matchMedia("(pointer: coarse)").matches ? 1.75 : 2); gl.setPixelRatio(net); gl.toneMapping = THREE.NoToneMapping;
   const c = gl.domElement; c.setAttribute("aria-hidden", "true"); box.append(c);
   const sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(24, 1, 0.1, 100), pm = new THREE.PMREMGenerator(gl);
   sc.environment = pm.fromScene(new RoomEnvironment(), 0.03).texture; sc.environmentIntensity = 0.34;
@@ -223,8 +224,9 @@ export async function scene(box: HTMLElement, porteurs: Porteur[], fixe: boolean
   window.addEventListener("pointerup", lache, o); window.addEventListener("pointercancel", lache, o);
   const ro = new ResizeObserver(() => { regle(); if (fixe) dessine(); }); ro.observe(box);
   const dessine = () => { badges.forEach((b) => b.place()); gl.render(sc, cam); };
-  let raf = 0, av = 0, vue = false;
-  const boucle = (t: number) => { const dt = Math.min((t - av) / 1000, 1 / 30); av = t; for (let k = 0; k < 2; k++) badges.forEach((b) => b.pas(dt / 2, t / 1000)); dessine(); raf = requestAnimationFrame(boucle); };
+  let raf = 0, av = 0, vue = false, images = 0, retard = 0;
+  // Petit appareil : si l’animation peine, on baisse la finesse de l’image plutôt que la fluidité.
+  const boucle = (t: number) => { if (++images > 8 && images <= 48) { retard += t - av; if (images === 48 && retard / 40 > 30 && net > 1) { gl.setPixelRatio(1); dispo = ""; const w = box.clientWidth, h = box.clientHeight; gl.setSize(w, h, false); dispo = `${w}|${h}`; } } const dt = Math.min((t - av) / 1000, 1 / 30); av = t; for (let k = 0; k < 2; k++) badges.forEach((b) => b.pas(dt / 2, t / 1000)); dessine(); raf = requestAnimationFrame(boucle); };
   const io = new IntersectionObserver(([e]) => { vue = e.isIntersecting; cancelAnimationFrame(raf); if (vue && !fixe) { av = performance.now(); raf = requestAnimationFrame(boucle); } }); io.observe(box);
   // Au repos avant la première image : la sangle est déjà tendue.
   for (let k = 0; k < (fixe ? 900 : 40); k++) badges.forEach((b) => b.pas(1 / 90, k / 90));

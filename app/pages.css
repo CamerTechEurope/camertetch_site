@@ -423,3 +423,30 @@ main:has(.ariane){--nav:120px}@media(max-width:520px){main:has(.ariane){--nav:10
 @media(max-width:374px){.hx .hf-top{padding-left:14px;padding-right:12px}.hx .hf-c a{font-size:13.5px;gap:4px}.hx .hf-c a::after{width:7px;height:7px}}
 @media(max-width:600px){.hx .hf-top{grid-template-columns:minmax(0,1fr);gap:16px}.hx .hf-top>*{grid-column:1/-1!important}.hx .hf-s{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}.hx .hf-s a:last-child{grid-column:auto}
 .hx .hf-c:nth-child(3){display:flex;flex-wrap:wrap;gap:0 18px}.hx .hf-c:nth-child(3) h3{flex:0 0 100%}}
+
+/* ——— Chargement et réseau faible ——— */
+/* Anneau : ses mesures viennent de son propre cadre, sans attendre le code */
+.arc{container-type:size}.arc-s{position:absolute;inset:0;--R:min(20cqw,86cqh);--cw:calc(var(--R)*.565);perspective:calc(var(--R)*1.92);perspective-origin:50% 56%}
+@media(orientation:portrait){.arc-s{--R:min(25cqw,86cqh)}}
+@container (max-width:639.9px){.arc-s{--R:min(32.5cqw,86cqh)}.arc-af .arc-s{--R:min(40cqw,86cqh)}}
+@media(max-height:559px){@container (min-width:640px){.arc-s{--R:min(20cqw,52cqh)}}}
+.arc-i{background:#0A6B56}.rub-v{display:block;aspect-ratio:4/5;background:#CFE8DF}
+/* Photo en cours d’arrivée : l’aperçu respire doucement */
+.hx img[style*="background-image"]{animation:arrive 1.5s ease-in-out infinite alternate}@keyframes arrive{from{filter:brightness(.92)}to{filter:brightness(1.12)}}
+/* Badge simple, visible avant la 3D */
+.bdg{container-type:size}.bds{position:absolute;top:0;left:50%;height:82%;aspect-ratio:216/565;transform:translateX(-50%);transition:opacity .35s;pointer-events:auto}
+.bds>i{position:absolute;left:50%;top:-8px;width:9%;bottom:calc(100% - 39%);margin-left:-4.5%;background:linear-gradient(90deg,#F6CD12 0 12%,#00755D 0 88%,#F6CD12 0)}
+.bds>div{position:absolute;inset:39% 0 0;border-radius:14px;background:linear-gradient(#00755D 22%,#fff 0);box-shadow:0 16px 34px -14px rgba(0,40,30,.55);display:grid;grid-template-rows:20% 1fr auto auto;justify-items:center;gap:3%;padding-bottom:9%;text-align:center;color:#06231B;transform-origin:50% -60%;animation:balance 3.6s ease-in-out infinite alternate}
+@keyframes balance{from{transform:rotate(-2.4deg)}to{transform:rotate(2.4deg)}}
+.bds b{grid-row:2;height:100%;min-height:0;aspect-ratio:.82;border-radius:9px;overflow:hidden;background:#DDEFE8;margin-top:4%}.hx .bds img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}.bds>div::before{content:"Camer’Tech";grid-row:1;align-self:center;color:#fff;font:700 clamp(11px,3.4cqh,21px)/1 var(--font-bricolage);letter-spacing:-.03em}.bds strong{grid-row:3;font:700 clamp(11px,3.6cqh,22px)/1 var(--font-bricolage);letter-spacing:-.02em}.bds em{grid-row:4;font:500 clamp(9px,2.3cqh,14px)/1 var(--font-dm);background:#F6CD12;padding:4px 8px;border-radius:5px}
+.bdg[data-pret="1"] .bds{opacity:0;pointer-events:none}
+.bdg[data-mode=cote] .bds{left:77%}.bdg[data-mode=autour] .bds{left:25%}.bdg[data-mode=autour] .bds+.bds{left:75%;height:86%}
+@media(max-width:700px){.bdg[data-mode=cote] .bds{left:73.5%}}
+@media(min-width:901px){.bdg[data-mode=autour] .bds{height:72%;left:calc(50% - min(36%,72cqh))}.bdg[data-mode=autour] .bds+.bds{height:76%;left:calc(50% + min(36%,72cqh))}}
+/* Squelette pendant l’ouverture d’une page */
+.sq{position:fixed;z-index:40;inset:var(--nav) 0 0;background:#fff;padding:12px;display:flex;flex-direction:column;gap:14px;animation:sq-e .18s both}@keyframes sq-e{from{opacity:0}}
+.sq>i,.sq>div>i{display:block;border-radius:18px;background:linear-gradient(100deg,#E6F3EE 40%,#F6FBF9 50%,#E6F3EE 60%) 0/300% 100%;animation:sq-l 1.3s linear infinite}@keyframes sq-l{from{background-position:120% 0}to{background-position:-20% 0}}
+.sq>.sq-b{position:absolute;top:0;left:0;height:3px;border-radius:0;background:#00755D;animation:sq-b 9s cubic-bezier(.1,.8,.2,1) both}@keyframes sq-b{from{width:4%}to{width:94%}}
+.sq>.sq-h{height:clamp(170px,30svh,320px);border-radius:var(--rad)}.sq>.sq-t{height:34px;width:min(70%,420px)}.sq>.sq-l{height:16px;width:min(48%,280px)}.sq>div{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.sq>div>i{height:180px}
+.sq-m{font-size:15px;color:#3F5B52;text-align:center}
+.hl{position:fixed;z-index:60;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));margin:0 auto;max-width:460px;background:var(--d);color:#fff;border-radius:14px;padding:12px 16px;text-align:center;font-size:15px;box-shadow:0 14px 30px -12px rgba(0,40,30,.6)}

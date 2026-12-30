@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, DM_Sans } from "next/font/google";
 import "./globals.css";
 import "./home.css";
@@ -7,6 +7,8 @@ import Trames from "@/components/home/Trames";
 import Ariane from "@/components/home/Ariane";
 import HomeNav from "@/components/home/HomeNav";
 import HomeFooter from "@/components/home/HomeFooter";
+import Reseau from "@/components/home/Reseau";
+import { fiche, SITE } from "@/lib/seo";
 
 const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
@@ -22,31 +24,13 @@ const dmSans = DM_Sans({
   display: "swap",
 });
 
+const TITRE = "Camer’Tech Europe, la communauté tech camerounaise et africaine en Europe";
+
 export const metadata: Metadata = {
-  title: "Camer’Tech Europe, la communauté tech camerounaise et africaine en Europe",
-  description:
-    "L’association des talents tech camerounais et africains en Europe : masterclass, débats en direct, CamerTech Connect et le Challenge.",
-  keywords: [
-    "diaspora tech camerounaise",
-    "communauté tech africaine Europe",
-    "tech cameroun France",
-    "événements tech africains Paris",
-    "networking tech camerounais",
-    "développeurs camerounais Europe",
-  ],
-  openGraph: {
-    title: "Camer'Tech Europe",
-    description: "La communauté des talents tech camerounais en Europe.",
-    url: "https://camertecheurope.org",
-    siteName: "Camer'Tech Europe",
-    locale: "fr_FR",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Camer'Tech Europe",
-    description: "La communauté des talents tech camerounais en Europe.",
-  },
+  metadataBase: new URL(SITE),
+  ...fiche("/", TITRE, "L’association des talents tech camerounais et africains en Europe : masterclass, débats en direct, CamerTech Connect et le Challenge."),
+  // Chaque page donne sa propre adresse ; une page introuvable n’en a pas.
+  alternates: undefined,
   icons: {
     icon: [
       { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
@@ -59,6 +43,8 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = { themeColor: "#00755D" };
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fr" data-theme="light">
@@ -67,6 +53,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="contenu"><Ariane />{children}</main>
         <HomeFooter />
         <Trames />
+        <Reseau />
       </body>
     </html>
   );

@@ -5,11 +5,21 @@ import Apostrophe from "@/components/home/Apostrophe";
 import Logos from "@/components/home/Logos";
 import Mosaic from "@/components/home/Mosaic";
 import Vitrine from "@/components/home/Vitrine";
-import { ACCROCHES, FIGURES, JOIN_URL } from "@/lib/home";
+import Donnees from "@/components/home/Donnees";
+import { ACCROCHES, CONTACT_EMAIL, FIGURES, JOIN_URL, LINKEDIN, TIKTOK } from "@/lib/home";
+import { SITE } from "@/lib/seo";
+
+export const metadata = { alternates: { canonical: "/" } };
+
+const FICHE = { "@graph": [
+  { "@type": "NGO", "@id": `${SITE}/#association`, name: "Camer’Tech Europe", alternateName: ["CamerTech Europe", "Camertech Europe"], url: SITE, logo: `${SITE}/icon.png`, image: `${SITE}/og/camertech.jpg`, email: CONTACT_EMAIL, description: "Association loi 1901 des talents tech camerounais et africains en Europe.", areaServed: "Europe", address: { "@type": "PostalAddress", postalCode: "77500", addressLocality: "Chelles", addressCountry: "FR" }, sameAs: [LINKEDIN, TIKTOK, "https://www.instagram.com/camertecheurope/"] },
+  { "@type": "WebSite", "@id": `${SITE}/#site`, name: "Camer’Tech Europe", url: SITE, inLanguage: "fr", publisher: { "@id": `${SITE}/#association` } },
+] };
 
 export default function HomePage() {
   return (
     <div className="hx">
+      <Donnees d={FICHE} />
       <div className="he-1">
       <section className="he" data-mosaique>
         <Mosaic motif="arche" className="he-px" />

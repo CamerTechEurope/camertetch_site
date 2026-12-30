@@ -1,4 +1,15 @@
 # https://developers.cloudflare.com/workers/static-assets/headers
-# https://opennext.js.org/cloudflare/caching#static-assets-caching
+# Fichiers au nom unique : gardés un an par le navigateur.
 /_next/static/*
   Cache-Control: public,max-age=31536000,immutable
+/opt/*
+  Cache-Control: public,max-age=31536000,immutable
+# Originaux et logos : un jour, puis rafraîchis en arrière-plan.
+/images/*
+  Cache-Control: public,max-age=86400,stale-while-revalidate=604800
+/brand/*
+  Cache-Control: public,max-age=86400,stale-while-revalidate=604800
+/og/*
+  Cache-Control: public,max-age=86400
+/sw.js
+  Cache-Control: no-cache

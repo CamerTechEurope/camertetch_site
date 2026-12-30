@@ -35,7 +35,7 @@ export const ACCROCHES = [
 export const FIGURES = [
   { n: "2 500+", l: "membres dans la communauté" },
   { n: "1 700+", l: "participants cumulés" },
-  { n: "300+", l: "au premier Connect" },
+  { n: "500+", l: "membres actifs" },
 ];
 
 /** Bandeau d’ouverture : la communauté, ses intervenants et la première édition de Connect. */

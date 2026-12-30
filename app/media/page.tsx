@@ -1,12 +1,9 @@
-import type { Metadata } from "next";
-import Image from "next/image";
+import Image from "@/components/home/Photo";
 import Banniere from "@/components/home/Banniere";
 import { LINKEDIN, TIKTOK } from "@/lib/home";
+import { fiche } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Presse et kit images | Camer’Tech Europe",
-  description: "Les articles qui parlent de Camer’Tech Europe, nos logos et nos photos à télécharger.",
-};
+export const metadata = fiche("/media", "Presse et kit images | Camer’Tech Europe", "Les articles qui parlent de Camer’Tech Europe, nos logos et nos photos à télécharger.");
 
 const PRESSE = [
   { src: "/images/media/article-1.jpg", nom: "L’universitaire", date: "31 mars 2026", w: 706, h: 1000 },
