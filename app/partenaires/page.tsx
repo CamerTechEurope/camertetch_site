@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Apports from "@/components/home/Apports";
 import Banniere from "@/components/home/Banniere";
-import { PARTENAIRES, PARTNER_EMAIL } from "@/lib/home";
+import { PARTENAIRES } from "@/lib/contenu";
+import { PARTNER_EMAIL } from "@/lib/home";
 
 export const metadata: Metadata = {
   title: "Partenaires | Camer’Tech Europe",
@@ -21,7 +23,12 @@ export default function Page() {
       </section>
       <section className="wrap" aria-labelledby="qu-t">
         <h2 id="qu-t">Ils nous accompagnent</h2>
-        <ul className="noms">{PARTENAIRES.map((p) => <li key={p}>{p}</li>)}</ul>
+        <ul className="logos">
+          {PARTENAIRES.map((p) => {
+            const c = <><span><Image src={`/images/partenaires/${p.logo}`} alt="" width={p.w} height={p.h} unoptimized /></span>{p.nom}</>;
+            return <li key={p.logo}>{p.url ? <a href={p.url} target="_blank" rel="noreferrer">{c}</a> : <div>{c}</div>}</li>;
+          })}
+        </ul>
       </section>
     </div>
   );

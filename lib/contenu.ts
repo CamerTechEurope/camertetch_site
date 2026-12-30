@@ -7,7 +7,7 @@ export type Masterclass = { id: string; nom: string; role: string; theme: string
 /** De la plus récente à la plus ancienne. `r` : largeur de l’affiche rapportée à sa hauteur. */
 export const MASTERCLASS: Masterclass[] = [
   { id: "marie-ange", nom: "Dr Marie-Ange Eyoum Tagne", role: "Product Executive, ex-Meta, Amazon et Intel", theme: "Du potentiel au leadership dans la Silicon Valley", quand: "18 décembre 2026", domaine: "Carrière", r: 0.822, pour: "Construire sa trajectoire et exercer une influence dans l’industrie technologique mondiale." },
-  { id: "duplex", nom: "Duplex Eric Kamgang", role: "CEO et Chairman de Studely", theme: "Les coulisses d’une réussite entrepreneuriale", quand: "4 décembre 2026", domaine: "Entreprendre", r: 0.8, pour: "Ce qui se passe vraiment derrière la création et la croissance d’une entreprise." },
+  { id: "duplex", nom: "Duplex Eric Kamgang", role: "CEO et Chairman de Studely", theme: "De l’idée à l’impact", quand: "4 décembre 2026", domaine: "Entreprendre", r: 0.8227, pour: "Les coulisses d’une réussite entrepreneuriale." },
   { id: "andre", nom: "André Hot", role: "Fondateur de Campus Métiers, coach de carrière", theme: "Décrocher son stage, son alternance ou son premier CDI", quand: "28 novembre 2026", domaine: "Carrière", r: 0.822, pour: "Les codes du CV, de LinkedIn, des entretiens et du positionnement professionnel." },
   { id: "stephane", nom: "Stéphane Robert", role: "Principal DevSecOps Engineer", theme: "Intelligence artificielle et avenir du travail", quand: "23 octobre 2026", domaine: "Carrière", r: 1, pour: "Comment s’adapter et saisir les nouvelles opportunités." },
   { id: "theophane", nom: "Théophane Kengni Sokoudjou", role: "Customer Engineer chez Google et entrepreneur", theme: "Devenir le profil que les grandes entreprises veulent recruter", quand: "29 août 2026", domaine: "Carrière", r: 1, pour: "Les compétences, les codes et la méthode pour y arriver." },
@@ -52,8 +52,8 @@ export const ANNEE: Mois[] = [
   { m: "Mars", titre: "Première édition de Connect", texte: "Plus de 300 participants à Paris et en ligne, et une couverture dans la presse camerounaise.", image: "connect/04", icone: "communaute", href: "/camertech-connect" },
   { m: "Avril", titre: "Masterclass de Steve Nouyep", texte: "La data au cœur de la cybersécurité.", image: "masterclass/steve", icone: "bouclier", href: "/masterclass" },
   { m: "Mai", titre: "Carrière et grand débat sur l’IA", texte: "Simulations d’entretien, retour d’expérience de Sidney Hodieb, puis une question : l’IA va-t-elle remplacer votre métier ?", image: "vie/debat-ia", icone: "valise", href: "/media" },
-  { m: "Juin", titre: "Cap sur VivaTech", texte: "Rendez-vous à la porte de Versailles, au milieu des startups du monde entier.", icone: "fusee" },
-  { m: "Juillet", titre: "Afterwork Connect & Chill", texte: "Une fin d’après-midi pour se rencontrer, loin des écrans.", image: "vie/afterwork", icone: "verre" },
+  { m: "Juin", titre: "Cap sur VivaTech", texte: "Rendez-vous à la porte de Versailles, au milieu des startups du monde entier.", image: "vie/vivatech", icone: "fusee" },
+  { m: "Juillet", titre: "Afterwork Connect & Chill", texte: "Une fin d’après-midi pour se rencontrer, loin des écrans.", image: "vie/afterwork-juillet", icone: "verre" },
   { m: "Août", titre: "Deux masterclass dans l’été", texte: "L’automatisation avec Brayan Yebga, le recrutement avec Théophane Kengni Sokoudjou.", image: "masterclass/theophane", icone: "ordi", href: "/masterclass" },
   { m: "Septembre", titre: "Des ambassadeurs dans les villes", texte: "La communauté s’organise au plus près de ses membres.", image: "portraits/yannick", icone: "lieu", href: "/communaute" },
   { m: "Octobre", titre: "Back to School", texte: "Paris et Lyon accueillent les nouveaux arrivants le même jour.", image: "vie/bts-groupe", icone: "sac", href: "/evenements/back-to-school" },
@@ -83,4 +83,19 @@ export const APPORTS: { titre: string; texte: string; icone: Icone }[] = [
   { titre: "Partager une expertise", texte: "Animer une masterclass ou accompagner une équipe comme mentor.", icone: "ampoule" },
   { titre: "Prêter un lieu ou du matériel", texte: "Accueillir une rencontre, une audition, ou équiper les équipes.", icone: "ordi" },
   { titre: "Soutenir la cause", texte: "Fondation, école ou institution : doter un prix, aider une rencontre à exister.", icone: "coeur" },
+];
+
+/** Logos : sites officiels de Pilink et d’ESMES, fichiers de Lucien, affiche de Connect 1 pour les autres. */
+export const PARTENAIRES: { nom: string; logo: string; w: number; h: number; url?: string }[] = [
+  { nom: "Pilink", logo: "pilink.svg", w: 200, h: 100, url: "https://pi-link.fr" },
+  { nom: "ESMES", logo: "esmes.png", w: 360, h: 360, url: "https://esmes-lyon.com" },
+  { nom: "Yankap", logo: "yankap.png", w: 580, h: 170 },
+  { nom: "Shwîter", logo: "shwiter.png", w: 750, h: 172 },
+  { nom: "Kanora", logo: "kanora.png", w: 640, h: 237 },
+  { nom: "Charis Data Consulting", logo: "charis.png", w: 520, h: 315 },
+  { nom: "Koala Agency", logo: "koala.png", w: 520, h: 220 },
+  { nom: "CamWonders", logo: "camwonders.png", w: 760, h: 136 },
+  { nom: "YMB Tech", logo: "ymb.png", w: 156, h: 158 },
+  // Nom à confirmer par Lucien.
+  { nom: "", logo: "symbole.png", w: 360, h: 293 },
 ];

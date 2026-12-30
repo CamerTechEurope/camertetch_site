@@ -33,7 +33,7 @@ export const FIGURES = [
 ];
 
 /** Bandeau d’ouverture : la communauté, ses intervenants et la première édition de Connect. */
-export const FACES = ["faces/elong", "faces/groupe-1", "portraits/marie-ange", "faces/intervenant", "portraits/theophane", "faces/etoundi", "faces/public-1", "portraits/duplex", "faces/remise", "faces/edson", "portraits/yannick", "faces/groupe-2", "faces/abanda", "portraits/brayan", "faces/salle-1", "faces/elanga", "portraits/etincelle", "faces/yepmo", "faces/public-2", "portraits/steve", "portraits/andre", "portraits/ismael", "portraits/sidney", "portraits/jonathan"];
+export const FACES = ["faces/elong", "faces/groupe-1", "portraits/marie-ange", "faces/intervenant", "portraits/theophane", "faces/etoundi", "faces/public-1", "portraits/duplex", "faces/remise", "faces/edson", "portraits/yannick", "faces/afterwork-2", "faces/abanda", "portraits/brayan", "faces/salle-1", "faces/elanga", "portraits/etincelle", "faces/yepmo", "faces/afterwork-1", "portraits/steve", "portraits/andre", "portraits/ismael", "portraits/sidney", "portraits/jonathan"];
 
 /** Le jour de CamerTech Connect 2. */
 export const CONNECT_DAY = "2027-04-17T09:00:00+02:00";
@@ -63,5 +63,3 @@ export const PLACES = [
   { tone: "m", title: "Vous avez du matériel", text: "Caméras, ordinateurs, logiciels : équipez les équipes en situation réelle.", gain: "Une démonstration grandeur nature" },
   { tone: "r", title: "Vous avez une cause", text: "Fondation, école, institution : dotez un prix ou envoyez un mentor.", gain: "Des talents qui repartent plus forts" },
 ] as const;
-
-export const PARTENAIRES = ["Pilink", "ESMES", "Charis Data Consulting", "Koala Agency", "CamWonders", "YMB Tech"];

@@ -15,7 +15,9 @@ export const metadata: Metadata = {
 const PASSE = [
   { src: "connect/02", t: "Connect, première édition", q: "Mars 2026, Paris" },
   { src: "vie/bts-groupe", t: "Back to School", q: "Octobre 2026, Lyon" },
-  { src: "vie/bts-salon", t: "On refait le monde", q: "Octobre 2026, Lyon" },
+  { src: "vie/vivatech", t: "VivaTech", q: "Juin 2026, Paris" },
+  { src: "vie/afterwork-groupe", t: "Afterwork", q: "Région parisienne" },
+  { src: "vie/match", t: "Match N’damba 2.0", q: "Mars 2026" },
   { src: "connect/06", t: "Remise des attestations", q: "Mars 2026, Paris" },
 ];
 
@@ -48,7 +50,7 @@ export default function Page() {
 
       <section className="wrap" aria-labelledby="pa-t">
         <h2 id="pa-t">Cette année, on y était</h2>
-        <div className="mur">
+        <div className="mur mur-a">
           {PASSE.map((p) => <figure key={p.src}><Image src={`/images/${p.src}.jpg`} alt="" fill sizes="(max-width: 900px) 92vw, 640px" /><figcaption><b>{p.t}</b>{p.q}</figcaption></figure>)}
         </div>
         <p className="suite"><Link className="go" href="/about#annee">Revoir toute l’année 2026, mois par mois</Link></p>
