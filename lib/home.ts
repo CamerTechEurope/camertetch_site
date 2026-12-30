@@ -1,12 +1,14 @@
 /** Contenu de l’accueil. Chiffres et dates : registre du projet, décembre 2026. */
-export const JOIN_URL = "https://chat.whatsapp.com/JMfCwBhvTElKcznb1qyH6S?s=cl&p=i&ilr=4&iam=0";
+/** Formulaire « Rejoins la communauté CamerTech Europe » (Canva, page du QR code). */
+export const JOIN_URL = "https://forms.gle/pKr8ns9MN3eaNsjA9";
+export const WHATSAPP = "https://chat.whatsapp.com/JMfCwBhvTElKcznb1qyH6S?s=cl&p=i&ilr=4&iam=0";
 export const PARTNER_EMAIL = "partenariats@camertecheurope.org";
 export const CONTACT_EMAIL = "contact@camertecheurope.org";
 
 export const EVENT_EMAIL = "evenements.camertecheurope@camertecheurope.org";
 export const TIKTOK = "https://www.tiktok.com/@camertech_europe1";
-/** À remplacer par le lien du formulaire bénévole dès que Lucien l’envoie. */
-export const BENEVOLE_URL = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Devenir bénévole")}`;
+/** Appel aux bénévoles : lien du QR code de l’affiche (Canva). */
+export const BENEVOLE_URL = "https://wa.me/33759433396?text=Bonjour%2C%20je%20souhaite%20devenir%20b%C3%A9n%C3%A9vole%20pour%20Camer%27Tech%20%23Connect%202027.%20Pouvez-vous%20me%20donner%20plus%20d%27informations%20%3F";
 
 export const LINKEDIN = "https://www.linkedin.com/company/camertecheurope/";
 

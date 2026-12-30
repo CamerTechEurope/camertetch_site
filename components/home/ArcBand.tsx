@@ -17,7 +17,7 @@ export default function ArcBand({ affiches }: { affiches?: { src: string; nom: s
     const el = box.current!, items = [...el.querySelectorAll<HTMLElement>(".arc-i")], turn = items.length * PAS, souris = window.matchMedia("(hover: hover)").matches;
     let cle = 0;
     return (draw.current = (_, dt) => {
-      const w = el.clientWidth, h = el.clientHeight, R = Math.min(w * (w < 640 ? (affiches ? 0.4 : 0.325) : 0.2), h * (innerHeight < 560 && w >= 640 ? 0.52 : 0.86));
+      const w = el.clientWidth, h = el.clientHeight, R = Math.min(w * (w < 640 ? (affiches ? 0.4 : 0.325) : innerHeight > innerWidth ? 0.25 : 0.2), h * (innerHeight < 560 && w >= 640 ? 0.52 : 0.86));
       if (R !== cle) { cle = R; rayon.current = R; el.style.setProperty("--cw", `${R * 0.565}px`); el.style.perspective = `${R * 2.36}px`; }
       if (!el.dataset.drag) {
         off.current += vel.current;

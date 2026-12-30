@@ -4,7 +4,7 @@ import Link from "next/link";
 import Banniere from "@/components/home/Banniere";
 import Ruban from "@/components/home/Ruban";
 import { Pix } from "@/components/home/marks";
-import { JOIN_URL, LINKEDIN } from "@/lib/home";
+import { JOIN_URL, WHATSAPP, LINKEDIN } from "@/lib/home";
 import type { Icone } from "@/lib/pixels";
 
 export const metadata: Metadata = {
@@ -21,7 +21,7 @@ export default function Page() {
   return (
     <div className="hx">
       <Banniere photo="/images/vie/vivatech.jpg" pos="50% 14%" titre="Une communauté qui s’entraide"
-        actions={<><a className="b b-y" href={JOIN_URL} target="_blank" rel="noreferrer">Rejoindre</a><a className="b b-c" href={JOIN_URL} target="_blank" rel="noreferrer">Devenir ambassadeur</a></>}>
+        actions={<><a className="b b-y" href={JOIN_URL} target="_blank" rel="noreferrer">Rejoindre</a><a className="b b-c" href={WHATSAPP} target="_blank" rel="noreferrer">Devenir ambassadeur</a></>}>
         <dl className="fi fi-4">{[["2 500+", "membres"], ["20+", "bénévoles"], ["11", "ambassadeurs"], ["16", "masterclass en 2026"]].map(([n, l]) => <div key={l}><dt>{l}</dt><dd>{n}</dd></div>)}</dl>
       </Banniere>
       <section className="rub-s" aria-label="Des visages de la communauté"><Ruban /></section>

@@ -13,10 +13,14 @@ const PRESSE = [
   { src: "/images/media/article-2.jpg", nom: "QuotientLife", date: "Sur LinkedIn", w: 706, h: 1000 },
 ];
 const LOGOS = [
-  { src: "/brand/logo-horizontal.svg", nom: "Logo Camer’Tech Europe", fond: "" },
-  { src: "/brand/logo-horizontal-clair.svg", nom: "Logo pour fond sombre", fond: "sombre" },
-  { src: "/brand/connect-2.svg", nom: "Logo Connect, 2e édition", fond: "" },
-  { src: "/brand/challenge.png", nom: "Logo du Challenge", fond: "sombre" },
+  { src: "/brand/logo-horizontal.svg", nom: "Logo horizontal", fond: "" },
+  { src: "/brand/logo-horizontal-clair.svg", nom: "Horizontal, fond sombre", fond: "sombre" },
+  { src: "/brand/logo-vertical.svg", nom: "Logo vertical", fond: "" },
+  { src: "/brand/logo-vertical-clair.svg", nom: "Vertical, fond sombre", fond: "sombre" },
+  { src: "/brand/symbole.svg", nom: "Symbole seul", fond: "" },
+  { src: "/brand/connect-2.svg", nom: "Connect, 2e édition", fond: "" },
+  { src: "/brand/connect-2-clair.svg", nom: "Connect, fond sombre", fond: "sombre" },
+  { src: "/brand/challenge.png", nom: "Challenge, saison 1", fond: "sombre" },
 ];
 const PHOTOS = ["04", "02", "06", "03", "public", "intervention"];
 
@@ -38,15 +42,17 @@ export default function Page() {
       </section>
       <section className="wrap" id="kit" aria-labelledby="kit-t">
         <h2 id="kit-t">Kit images</h2>
+        <h3>Logos</h3>
         <div className="kit">
           {LOGOS.map((l) => (
-            <a key={l.src} className={l.fond} href={l.src} download>
+            <a key={l.src} href={l.src} download>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={l.src} alt="" />
+              <i className={l.fond}><img src={l.src} alt="" /></i>
               <span>{l.nom}<b>Télécharger</b></span>
             </a>
           ))}
         </div>
+        <h3>Photos</h3>
         <div className="kit kit-p">
           {PHOTOS.map((n) => (
             <a key={n} href={`/images/connect/${n}.jpg`} download>

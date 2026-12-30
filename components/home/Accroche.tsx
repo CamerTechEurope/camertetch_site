@@ -11,7 +11,7 @@ const LONG = 9000, COURT = 5200;
  */
 export default function Accroche({ phrases }: { phrases: readonly string[] }) {
   const box = useRef<HTMLHeadingElement>(null);
-  const [i, setI] = useState(0), [stop, setStop] = useState(false);
+  const [i, setI] = useState(0), [tic, setTic] = useState(0), [stop, setStop] = useState(false);
   const tour = useRef(0);
 
   // Ordre : 0, 1, 0, 2, 0, 3…
@@ -33,7 +33,16 @@ export default function Accroche({ phrases }: { phrases: readonly string[] }) {
     return () => fin.abort();
   }, []);
 
-  useEffect(() => composer(box.current!, "#fff", ["#F6CD12", "#7DF0D2"]), [i]);
+  // Une seule phrase : elle se recompose à chaque retour à l’écran, puis de temps en temps.
+  useEffect(() => {
+    if (phrases.length > 1 || reduced()) return;
+    let t: ReturnType<typeof setInterval>;
+    const io = new IntersectionObserver(([e]) => { clearInterval(t); if (e.isIntersecting) { setTic((v) => v + 1); t = setInterval(() => { if (!document.hidden) setTic((v) => v + 1); }, 13000); } }, { threshold: 0.5 });
+    io.observe(box.current!);
+    return () => { clearInterval(t); io.disconnect(); };
+  }, [phrases.length]);
+
+  useEffect(() => composer(box.current!, "#fff", ["#F6CD12", "#7DF0D2"]), [i, tic]);
 
   return (
     <h1 className="acc" ref={box}>

@@ -1,8 +1,10 @@
 import Link from "next/link";
-import { CONTACT_EMAIL, JOIN_URL, NAV, PARTNER_EMAIL } from "@/lib/home";
+import { CONTACT_EMAIL, JOIN_URL, NAV, PARTNER_EMAIL, WHATSAPP } from "@/lib/home";
 import Apostrophe from "./Apostrophe";
+import Recompose from "./Recompose";
 
 const SOCIAL = [
+  ["WhatsApp", WHATSAPP],
   ["LinkedIn", "https://www.linkedin.com/company/camertecheurope/"],
   ["Instagram", "https://www.instagram.com/camertecheurope"],
   ["TikTok", "https://www.tiktok.com/@camertech_europe1"],
@@ -35,9 +37,9 @@ export default function HomeFooter() {
       </div>
       <div className="hf-w" aria-hidden="true">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/brand/camer.png" alt="" width={1252} height={313} loading="lazy" />
+        <Recompose src="/brand/camer.png" encre="#fff"><img src="/brand/camer.png" alt="" width={1252} height={313} loading="lazy" /></Recompose>
         <Apostrophe />
-        <span />
+        <Recompose src="/brand/tech.png" encre="#CDEFE2"><span className="hf-t" /></Recompose>
       </div>
       <div className="hf-b"><span>Camer’Tech Europe, association loi 1901</span><Link href="/mentions-legales">Mentions légales</Link></div>
     </footer>

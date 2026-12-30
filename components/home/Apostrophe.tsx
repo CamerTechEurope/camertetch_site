@@ -5,13 +5,13 @@ import { fit, noise, reduced } from "./hooks";
 const D = "M0 0H66V66L40 94H18L25 66H0Z", M = 0.6, DUREE = 1250;
 const COUL = ["#F6CD12", "#F6CD12", "#FFE27A", "#00B59F", "#C81127", "#F6CD12"];
 
-/** L’apostrophe du logo. À chaque apparition, des carreaux volent et se rangent avant que la forme se fige. Le survol la rejoue. */
+/** L’apostrophe du logo. À chaque apparition, des carreaux volent et se rangent avant que la forme se fige. Elle se relance toutes les huit secondes environ, et au survol. */
 export default function Apostrophe({ className = "" }: { className?: string }) {
   const box = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     const el = box.current!, c = el.querySelector("canvas")!, svg = el.querySelector("svg")!;
     if (reduced()) { svg.style.animation = "none"; return; }
-    let raf = 0, joue = false;
+    let raf = 0, joue = false, vue = false, relance: ReturnType<typeof setTimeout>;
     const forme = new Path2D(D);
     const joueur = () => {
       if (joue) return;
@@ -32,14 +32,14 @@ export default function Apostrophe({ className = "" }: { className?: string }) {
           x.fillRect((ox + p.a + Math.cos(g) * r + (q - z) / 2) * k, (oy + p.b + Math.sin(g) * r + (q - z) / 2) * k, z * k, z * k);
         }
         if (u < 1) raf = requestAnimationFrame(pas);
-        else { svg.style.opacity = "1"; x.clearRect(0, 0, w, c.clientHeight); joue = false; }
+        else { svg.style.opacity = "1"; x.clearRect(0, 0, w, c.clientHeight); joue = false; clearTimeout(relance); if (vue) relance = setTimeout(joueur, 7000 + Math.random() * 3000); }
       };
       raf = requestAnimationFrame(pas);
     };
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) joueur(); }, { threshold: 0.35 });
+    const io = new IntersectionObserver(([e]) => { vue = e.isIntersecting; clearTimeout(relance); if (vue) joueur(); }, { threshold: 0.35 });
     io.observe(el);
     el.addEventListener("pointerenter", joueur);
-    return () => { cancelAnimationFrame(raf); io.disconnect(); el.removeEventListener("pointerenter", joueur); };
+    return () => { clearTimeout(relance); cancelAnimationFrame(raf); io.disconnect(); el.removeEventListener("pointerenter", joueur); };
   }, []);
   return <span ref={box} className={`apo ${className}`} aria-hidden="true"><svg viewBox="0 0 66 94"><path d={D} fill="#F6CD12" /></svg><canvas /></span>;
 }

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Handjet } from "next/font/google";
 import Corde from "@/components/home/Corde";
 import Mosaic from "@/components/home/Mosaic";
-import { JOIN_URL } from "@/lib/home";
+import { WHATSAPP } from "@/lib/home";
 
 const pixel = Handjet({ subsets: ["latin"], weight: "600", display: "swap" });
 
@@ -25,7 +25,7 @@ export default function Page() {
         <Mosaic motif="ondes" ton="clair" />
         <div className="amp-h">
           <h1 id="amp-t" data-calme>Un <em>ambassadeur</em> dans votre ville</h1>
-          <a className="b b-y" href={JOIN_URL} target="_blank" rel="noreferrer">Devenir ambassadeur</a>
+          <a className="b b-y" href={WHATSAPP} target="_blank" rel="noreferrer">Devenir ambassadeur</a>
         </div>
         <Corde affiches={[...Array(8)].map((_, i) => AFFICHES[i % 2])} />
         <div className={`amp-v ${pixel.className}`} aria-label="Villes d’Europe où nous rejoindre">

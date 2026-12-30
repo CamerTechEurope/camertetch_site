@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Challenge from "@/components/home/Challenge";
-import Mosaic from "@/components/home/Mosaic";
+import Ouverture from "@/components/home/Ouverture";
 import { EVENT_EMAIL } from "@/lib/home";
 
 export const metadata: Metadata = {
@@ -15,9 +14,8 @@ export default function ChallengePage() {
   return (
     <div className="hx">
       <div className="ouv ouv-ch">
-        <section className="ban ch-cadre" data-mosaique>
-          <Mosaic motif="binaire" ton="vert" />
-          <h1><Image className="ch-logo" data-calme src="/brand/challenge.png" alt="Camer’Tech Challenge, saison 1 : le hackathon, en mars 2027" width={840} height={204} unoptimized preload /></h1>
+        <section className="ban ch-cadre ch-film">
+          <h1><Ouverture /></h1>
         </section>
         <div className="ouv-a"><a className="b b-y" href={mail}>Je m’inscris au hackathon</a></div>
         <dl className="fi">
@@ -26,10 +24,14 @@ export default function ChallengePage() {
           <div><dt>mars 2027</dt><dd>3 épreuves</dd></div>
         </dl>
       </div>
+      <section className="wrap" aria-labelledby="an-t">
+        <h2 id="an-t">L’annonce en vidéo</h2>
+        <video className="ann-v" controls playsInline preload="none" poster="/video/challenge-ouverture.jpg" aria-label="Annonce du Challenge CamerTech, saison 1"><source src="/video/challenge-annonce.mp4" type="video/mp4" /></video>
+      </section>
       <div className="wrap"><Challenge /></div>
       <section className="wrap" aria-labelledby="fin-t">
         <div className="end">
-          <h2 id="fin-t">Quel défi leur confier ?</h2>
+          <h2 id="fin-t">Prêt à relever le défi ?</h2>
           <a className="b b-d" href={mail}>Je m’inscris</a>
         </div>
       </section>
