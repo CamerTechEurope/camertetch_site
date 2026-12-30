@@ -25,7 +25,7 @@ export default function ChallengePage() {
           <div><dt>mars 2027</dt><dd>3 épreuves</dd></div>
         </dl>
       </div>
-      <section className="wrap" aria-labelledby="an-t">
+      <section className="wrap" id="teaser" aria-labelledby="an-t">
         <h2 id="an-t">Le teaser</h2>
         <video className="ann-v" controls playsInline preload="none" poster="/video/challenge-ouverture.webp" aria-label="Teaser du Challenge CamerTech, saison 1"><source media="(max-width: 700px)" src="/video/challenge-teaser-m.mp4" type="video/mp4" /><source src="/video/challenge-teaser-av1.mp4" type='video/mp4; codecs="av01.0.08M.10"' /><source src="/video/challenge-teaser.mp4" type="video/mp4" /></video>
       </section>
