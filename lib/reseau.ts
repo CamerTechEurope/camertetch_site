@@ -13,3 +13,12 @@ export function apres(fn: () => void) {
   if (document.readyState === "complete") go(); else window.addEventListener("load", go, { once: true });
   return () => { annule = true; window.removeEventListener("load", go); };
 }
+
+/** Vrai si l’appareil a une puce graphique : sans elle, la 3D bloquerait la page. */
+export function puceGraphique() {
+  const gl = document.createElement("canvas").getContext("webgl2", { failIfMajorPerformanceCaveat: true });
+  if (!gl) return false;
+  const e = gl.getExtension("WEBGL_debug_renderer_info"), nom = String(gl.getParameter(e ? e.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+  gl.getExtension("WEBGL_lose_context")?.loseContext();
+  return !/swiftshader|llvmpipe|software|basic render/i.test(nom);
+}
