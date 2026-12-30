@@ -6,7 +6,7 @@ import Compte from "@/components/home/Compte";
 import Flottants from "@/components/home/Flottants";
 import Mosaic from "@/components/home/Mosaic";
 import PixelText from "@/components/home/PixelText";
-import { JOIN_URL } from "@/lib/home";
+import { EVENT_EMAIL } from "@/lib/home";
 
 export const metadata: Metadata = {
   title: "Événements | Camer’Tech Europe",
@@ -29,7 +29,7 @@ export default function Page() {
         <Mosaic motif="ondes" ton="clair" />
         <Flottants>
           <h1 id="ev-t" data-calme>Se retrouver, en ligne et en <span className="nw">vrai<Apostrophe className="ev-apo" /></span></h1>
-          <a className="gros" href={JOIN_URL} target="_blank" rel="noreferrer" data-trame>Être invité</a>
+          <a className="b b-d" href={`mailto:${EVENT_EMAIL}?subject=${encodeURIComponent("Être invité aux événements")}`}>Être invité<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg></a>
         </Flottants>
       </section>
 
@@ -57,7 +57,7 @@ export default function Page() {
       </section>
 
       <section className="wrap" aria-labelledby="pa-t">
-        <h2 id="pa-t">Cette année, on y était</h2>
+        <h2 id="pa-t">Nos événements de 2026</h2>
         <div className="bande">
           {PASSE.map((p) => <figure key={p.src}><Image src={`/images/${p.src}.jpg`} alt="" width={1280} height={860} sizes="460px" /><figcaption><b>{p.t}</b>{p.q}</figcaption></figure>)}
         </div>

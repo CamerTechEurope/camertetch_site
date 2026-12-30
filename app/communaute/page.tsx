@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import Banniere from "@/components/home/Banniere";
+import Mosaic from "@/components/home/Mosaic";
 import Ruban from "@/components/home/Ruban";
 import { Pix } from "@/components/home/marks";
 import { JOIN_URL, LINKEDIN } from "@/lib/home";
@@ -20,8 +20,16 @@ const POUR: { i: Icone; t: string; x: string }[] = [
 export default function Page() {
   return (
     <div className="hx">
-      <Banniere motif="carte" className="ouv-c" titre="Ici, quelqu’un connaît déjà votre chemin." texte="Plus de 2 500 membres, entre l’Europe et l’Afrique."
-        actions={<><a className="b b-y" href={JOIN_URL} target="_blank" rel="noreferrer">Rejoindre</a><Link className="b b-o" href="/ambassadeurs">Ma ville</Link></>} />
+      <div className="ouv">
+        <section className="ban com-h" data-mosaique>
+          <Mosaic motif="carte" ton="vert" />
+          <h1 data-calme>La communauté Camer’Tech<span>.</span></h1>
+          <dl data-calme>
+            {[["2 500+", "membres"], ["20+", "bénévoles"], ["16", "masterclass en 2026"], ["11", "ambassadeurs"]].map(([n, l]) => <div key={l}><dt>{l}</dt><dd>{n}</dd></div>)}
+          </dl>
+          <div className="com-b" data-calme><a className="b b-y" href={JOIN_URL} target="_blank" rel="noreferrer">Rejoindre</a><a className="b b-o" href={JOIN_URL} target="_blank" rel="noreferrer">Devenir ambassadeur</a></div>
+        </section>
+      </div>
       <section className="rub-s" aria-label="Des visages de la communauté"><Ruban /></section>
       <section className="wrap" aria-labelledby="po-t">
         <h2 id="po-t">Ce que vous y trouverez</h2>
@@ -35,7 +43,7 @@ export default function Page() {
         </Link>
       </section>
       <section className="wrap" aria-labelledby="ta-t">
-        <div className="end"><h2 id="ta-t">Des talents mis en lumière sur LinkedIn</h2><a className="b b-d" href={LINKEDIN} target="_blank" rel="noreferrer">Voir les portraits</a></div>
+        <div className="end"><h2 id="ta-t">Nos talents sur LinkedIn</h2><a className="b b-d" href={LINKEDIN} target="_blank" rel="noreferrer">Voir les portraits</a></div>
       </section>
     </div>
   );

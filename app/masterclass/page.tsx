@@ -13,7 +13,7 @@ export default function Page() {
       <Masterclass />
       <section className="wrap" aria-labelledby="in-t">
         <div className="end">
-          <h2 id="in-t">Un savoir à transmettre ?</h2>
+          <h2 id="in-t">Vous voulez animer une masterclass ?</h2>
           <a className="b b-d" href={`mailto:${EVENT_EMAIL}?subject=${encodeURIComponent("Proposer une masterclass")}`}>Proposer un thème</a>
         </div>
       </section>

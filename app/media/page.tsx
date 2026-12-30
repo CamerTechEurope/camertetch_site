@@ -1,39 +1,61 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Banniere from "@/components/home/Banniere";
-import { Pix } from "@/components/home/marks";
-import { DEBATS } from "@/lib/contenu";
 import { LINKEDIN, TIKTOK } from "@/lib/home";
 
 export const metadata: Metadata = {
-  title: "Médias, débats et presse | Camer’Tech Europe",
-  description: "Camer’Tech Talk en direct chaque dimanche, débats ouverts, photos des rencontres et articles de presse.",
+  title: "Presse et kit images | Camer’Tech Europe",
+  description: "Les articles qui parlent de Camer’Tech Europe, nos logos et nos photos à télécharger.",
 };
+
+const PRESSE = [
+  { src: "/images/media/article-1.jpg", nom: "L’universitaire", date: "31 mars 2026", w: 706, h: 1000 },
+  { src: "/images/media/article-2.jpg", nom: "QuotientLife", date: "Sur LinkedIn", w: 706, h: 1000 },
+];
+const LOGOS = [
+  { src: "/brand/logo-horizontal.svg", nom: "Logo Camer’Tech Europe", fond: "" },
+  { src: "/brand/logo-horizontal-clair.svg", nom: "Logo pour fond sombre", fond: "sombre" },
+  { src: "/brand/connect-2.svg", nom: "Logo Connect, 2e édition", fond: "" },
+  { src: "/brand/challenge.png", nom: "Logo du Challenge", fond: "sombre" },
+];
+const PHOTOS = ["04", "02", "06", "03", "public", "intervention"];
 
 export default function Page() {
   return (
     <div className="hx">
-      <Banniere className="ouv-f" plein titre="Des débats sans langue de bois." texte="Camer’Tech Talk, en direct chaque dimanche sur TikTok."
-        actions={<><a className="b b-y" href={TIKTOK} target="_blank" rel="noreferrer">Suivre le direct</a><a className="b b-o" href={LINKEDIN} target="_blank" rel="noreferrer">LinkedIn</a></>}>
-        <div className="fil" tabIndex={0} role="group" aria-label="Affiches des débats, à faire défiler">
-          <div className="fil-in">
-            <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0Q50 100 100 0" vectorEffect="non-scaling-stroke" /></svg>
-            {DEBATS.map((d, i) => {
-              const u = (i + 0.5) / DEBATS.length;
-              return <figure key={d.image} style={{ "--y": `${(4 * u * (1 - u) * 50).toFixed(1)}px`, "--r": `${[-3, 2, -1.5, 3, -2][i]}deg` } as React.CSSProperties}><Image src={`/images/${d.image}.jpg`} alt="" width={d.w} height={d.h} sizes="420px" draggable={false} /><figcaption><b>{d.titre}</b>{d.genre}</figcaption></figure>;
-            })}
-          </div>
-        </div>
-      </Banniere>
+      <Banniere motif="binaire" titre="Presse et kit images"
+        actions={<><a className="b b-y" href="#kit">Télécharger le kit</a><a className="b b-o" href={TIKTOK} target="_blank" rel="noreferrer">Nos directs</a></>} />
       <section className="wrap" id="presse" aria-labelledby="ps-t">
-        <div className="pre">
-          <Image src="/images/vie/presse.jpg" alt="Une de L’universitaire du 31 mars 2026, consacrée à CamerTech Connect" width={706} height={1000} sizes="(max-width: 900px) 88vw, 420px" />
-          <div><Pix i="journal" /><h2 id="ps-t">À la une de L’universitaire</h2><blockquote>« La diaspora camerounaise en première ligne pour bâtir l’avenir numérique africain »</blockquote><p>Numéro 82, 31 mars 2026.</p><a className="b b-d" href="/images/vie/presse.jpg" target="_blank">Agrandir la une</a></div>
+        <h2 id="ps-t">Ils parlent de nous</h2>
+        <div className="prs">
+          {PRESSE.map((a) => (
+            <a key={a.src} href={a.src} target="_blank">
+              <Image src={a.src} alt={`Article de ${a.nom} sur CamerTech Connect`} width={a.w} height={a.h} sizes="(max-width: 700px) 70vw, 340px" />
+              <b>{a.nom}</b><span>{a.date}</span>
+            </a>
+          ))}
         </div>
       </section>
-      <section className="wrap" aria-labelledby="al-t">
-        <h2 id="al-t">L’album de Connect</h2>
-        <div className="bande">{["04", "02", "06", "03", "public", "intervention"].map((n) => <figure key={n}><Image src={`/images/connect/${n}.jpg`} alt="" width={1280} height={960} sizes="460px" /></figure>)}</div>
+      <section className="wrap" id="kit" aria-labelledby="kit-t">
+        <h2 id="kit-t">Kit images</h2>
+        <div className="kit">
+          {LOGOS.map((l) => (
+            <a key={l.src} className={l.fond} href={l.src} download>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={l.src} alt="" />
+              <span>{l.nom}<b>Télécharger</b></span>
+            </a>
+          ))}
+        </div>
+        <div className="kit kit-p">
+          {PHOTOS.map((n) => (
+            <a key={n} href={`/images/connect/${n}.jpg`} download>
+              <Image src={`/images/connect/${n}.jpg`} alt="Photo de CamerTech Connect" width={1280} height={960} sizes="(max-width: 700px) 45vw, 380px" />
+              <span><b>Télécharger</b></span>
+            </a>
+          ))}
+        </div>
+        <p className="suite"><a className="go" href={LINKEDIN} target="_blank" rel="noreferrer">Nous suivre sur LinkedIn</a></p>
       </section>
     </div>
   );

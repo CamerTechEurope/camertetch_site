@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <div className="hx">
-      <Banniere motif="tissage" titre="Vous avez des défis. Nous avons des talents." texte="En 2027 : CamerTech Connect et le Challenge."
+      <Banniere motif="tissage" titre="Devenez partenaire"
         actions={<><a className="b b-y" href="#apports">Devenir partenaire</a><a className="b b-o" href={`mailto:${PARTNER_EMAIL}?subject=${encodeURIComponent("Dossier de partenariat")}`}>Le dossier</a></>}>
         <dl className="fi"><div><dt>membres</dt><dd>2 500+</dd></div><div><dt>participants cumulés</dt><dd>1 700+</dd></div><div><dt>masterclass en 2026</dt><dd>16</dd></div></dl>
       </Banniere>

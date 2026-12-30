@@ -11,7 +11,7 @@ export default function Challenge() {
   return (
     <section className="ch" aria-labelledby="ch-t">
       <div className="ch-l">
-        <h2 id="ch-t">72 heures, trois épreuves, une finale</h2>
+        <h2 id="ch-t">Comment ça se passe</h2>
       </div>
       <div className="ch-r">
         <div className="ch-tabs" role="tablist" aria-label="Les temps du Challenge" ref={tabs} onKeyDown={(k) => { if (k.key === "ArrowRight") go(i + 1); if (k.key === "ArrowLeft") go(i - 1); if (k.key === "Home") { k.preventDefault(); go(0); } if (k.key === "End") { k.preventDefault(); go(ETAPES.length - 1); } }}>

@@ -14,7 +14,7 @@ const Va = ({ children }: { children: string }) => <b className="b b-y edi-v">{c
 export default function Page() {
   return (
     <div className="hx">
-      <section className="edt" aria-labelledby="ct-h"><h1 id="ct-h">Une fois par an, la tech africaine d’Europe se retrouve.</h1></section>
+      <section className="edt" aria-labelledby="ct-h"><h1 id="ct-h">Notre grand rendez-vous tech, une fois par an.</h1></section>
       <section className="edi" aria-label="Choisir une édition">
         <Link href="/camertech-connect/edition-2" className="edi-c edi-2" data-mosaique>
           <Mosaic motif="signal" />

@@ -5,7 +5,7 @@ import Apostrophe from "@/components/home/Apostrophe";
 import Compte from "@/components/home/Compte";
 import Mosaic from "@/components/home/Mosaic";
 import { Pix } from "@/components/home/marks";
-import { JOIN_URL, PARTNER_EMAIL } from "@/lib/home";
+import { BILLET_URL, NJANGGO_URL, PARTNER_EMAIL } from "@/lib/home";
 import type { Icone } from "@/lib/pixels";
 
 export const metadata: Metadata = {
@@ -30,7 +30,15 @@ export default function Page() {
           <Compte />
           <h1 data-calme><Image src="/brand/connect-2-clair.svg" alt="Camer’Tech Connect, deuxième édition" width={548} height={270} preload /></h1>
           <p data-calme><b>Samedi 17 avril 2027</b><br />Maison de la Chimie, Paris</p>
-          <div className="row" data-calme><a className="b b-y" href={JOIN_URL} target="_blank" rel="noreferrer">Être prévenu</a><a className="b b-o" href={`mailto:${PARTNER_EMAIL}?subject=${encodeURIComponent("Exposer à CamerTech Connect")}`}>Exposer</a></div>
+          <div className="row" data-calme><a className="b b-y" href="#billetterie">Billetterie</a><a className="b b-o" href={`mailto:${PARTNER_EMAIL}?subject=${encodeURIComponent("Exposer à CamerTech Connect")}`}>Exposer</a></div>
+        </div>
+      </section>
+      <section className="wrap" id="billetterie" aria-labelledby="bi-t">
+        <div className="end bil-t">
+          <h2 id="bi-t">Billetterie</h2>
+          <p>Samedi 17 avril 2027, Maison de la Chimie, Paris.</p>
+          <a className="b b-d" href={BILLET_URL}>Réserver mon billet</a>
+          <a className="go" href={NJANGGO_URL} target="_blank" rel="noreferrer">Billetterie avec notre partenaire Njanggo</a>
         </div>
       </section>
       <section className="wrap" aria-labelledby="jo-t">

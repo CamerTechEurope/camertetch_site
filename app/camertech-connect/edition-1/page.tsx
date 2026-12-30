@@ -23,7 +23,7 @@ export default function Page() {
       </section>
       <dl className="fi cx1-f">{CHIFFRES.map(([n, l]) => <div key={l}><dt>{l}</dt><dd>{n}</dd></div>)}</dl>
       <section className="wrap" aria-labelledby="iv-t">
-        <h2 id="iv-t">Ils ont ouvert la voie</h2>
+        <h2 id="iv-t">Les intervenants</h2>
         <div className="gens">{INVITES.map((g) => <figure key={g.id}><Image src={`/images/portraits/${g.id}.jpg`} alt="" width={480} height={600} sizes="(max-width: 620px) 40vw, 300px" /><figcaption><b>{g.nom}</b>{g.role}</figcaption></figure>)}</div>
       </section>
       <section className="wrap" aria-labelledby="vd-t">

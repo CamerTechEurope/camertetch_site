@@ -88,6 +88,5 @@ export const PARTENAIRES: { nom: string; logo: string; w: number; h: number; url
   { nom: "Charis Data Consulting", logo: "charis.svg", w: 526, h: 314 },
   { nom: "Koala Agency", logo: "koala.svg", w: 1580, h: 650 },
   { nom: "CamWonders", logo: "camwonders.svg", w: 1917, h: 346, url: "https://www.camwonders.com" },
-  // Nom à confirmer par Lucien.
-  { nom: "", logo: "symbole.png", w: 640, h: 520 },
+  { nom: "Njanggo", logo: "symbole.png", w: 640, h: 520, url: "https://njanggo.com" },
 ];

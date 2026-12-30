@@ -42,10 +42,10 @@ export const FACES = ["faces/elong", "faces/groupe-1", "portraits/marie-ange", "
 export const CONNECT_DAY = "2027-04-17T09:00:00+02:00";
 
 export const ETAPES = [
-  { tab: "Jour 1", title: "Le problème est-il réel ?", text: "Enquête sur le terrain, preuves devant le jury." },
-  { tab: "Jour 2", title: "Le prototype tient-il ?", text: "Une première version doit fonctionner, même modeste." },
-  { tab: "Jour 3", title: "Est-ce que ça se vend ?", text: "Trouver ses premiers acheteurs. Le soir, on connaît les finalistes." },
-  { tab: "Finale", title: "Peut-on convaincre une salle ?", text: "En direct, sur la scène de CamerTech Connect." },
+  { tab: "Jour 1", title: "Comprendre le besoin", text: "Vous interrogez de vraies personnes et montrez vos résultats au jury." },
+  { tab: "Jour 2", title: "Construire le prototype", text: "Une première version doit fonctionner, même simple." },
+  { tab: "Jour 3", title: "Trouver des clients", text: "Vous cherchez vos premiers acheteurs. Le soir, les finalistes sont annoncés." },
+  { tab: "Finale", title: "Convaincre le public", text: "En direct, sur la scène de CamerTech Connect." },
 ];
 
 export const PLACES = [
@@ -54,3 +54,7 @@ export const PLACES = [
   { tone: "m", icone: "ordi", title: "Du matériel", gain: "Une démonstration grandeur nature." },
   { tone: "r", icone: "coeur", title: "Une cause", gain: "Des talents qui repartent plus forts." },
 ] as const;
+
+/** Billetterie de Connect 2 : remplacer par le lien du partenaire de billetterie dès qu’il est fourni. */
+export const NJANGGO_URL = "https://njanggo.com";
+export const BILLET_URL = `mailto:${EVENT_EMAIL}?subject=${encodeURIComponent("Réserver mon billet, CamerTech Connect 2027")}&body=${encodeURIComponent("Prénom et nom :\nNombre de places :\n")}`;

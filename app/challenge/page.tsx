@@ -1,40 +1,37 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Challenge from "@/components/home/Challenge";
-import Banniere from "@/components/home/Banniere";
-import { Pix } from "@/components/home/marks";
-import { JOIN_URL, PARTNER_EMAIL, PLACES } from "@/lib/home";
+import Mosaic from "@/components/home/Mosaic";
+import { EVENT_EMAIL } from "@/lib/home";
 
 export const metadata: Metadata = {
   title: "Challenge CamerTech, saison 1",
   description: "Un hackathon filmé : 20 talents africains, 72 heures, de vrais défis posés par des entreprises. Finale en direct à CamerTech Connect.",
 };
 
-const mail = `mailto:${PARTNER_EMAIL}?subject=${encodeURIComponent("Challenge CamerTech : proposer un défi")}`;
+const mail = `mailto:${EVENT_EMAIL}?subject=${encodeURIComponent("Je m’inscris au Challenge CamerTech")}&body=${encodeURIComponent("Prénom et nom :\nVille :\nMon métier ou mes études :\n")}`;
+const fleche = <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 
 export default function ChallengePage() {
   return (
     <div className="hx">
-      <Banniere vert motif="binaire" className="ouv-ch" titre="Sous contrainte, l’Afrique invente." texte="Le hackathon filmé de Camer’Tech Europe, en mars 2027."
-        avant={<Image className="ch-logo" data-calme src="/brand/challenge.png" alt="Camer’Tech Challenge, saison 1" width={840} height={204} unoptimized preload />}
-        actions={<><a className="b b-y" href={mail}>Proposer un défi</a><a className="b b-o" href={JOIN_URL} target="_blank" rel="noreferrer">Suivre la saison</a></>}>
+      <div className="ouv ouv-ch">
+        <section className="ban ch-cadre" data-mosaique>
+          <Mosaic motif="binaire" ton="vert" />
+          <h1><Image className="ch-logo" data-calme src="/brand/challenge.png" alt="Camer’Tech Challenge, saison 1 : le hackathon, en mars 2027" width={840} height={204} unoptimized preload /></h1>
+        </section>
+        <div className="ch-act"><a className="b b-y" href={mail}>Je m’inscris au hackathon{fleche}</a></div>
         <dl className="fi">
           <div><dt>talents africains</dt><dd>20</dd></div>
           <div><dt>heures</dt><dd>72</dd></div>
-          <div><dt>épreuves, une finale</dt><dd>3</dd></div>
+          <div><dt>mars 2027</dt><dd>3 épreuves</dd></div>
         </dl>
-      </Banniere>
+      </div>
       <div className="wrap"><Challenge /></div>
-      <section className="wrap" aria-labelledby="qp-t">
-        <h2 id="qp-t">Vous apportez…</h2>
-        <div className="pl">
-          {PLACES.map((p) => <div key={p.title} className={`pc pc-${p.tone}`}><h3>{p.title}</h3><p>{p.gain}</p><span className="pi"><Pix i={p.icone} /></span></div>)}
-        </div>
-      </section>
       <section className="wrap" aria-labelledby="fin-t">
         <div className="end">
           <h2 id="fin-t">Quel défi leur confier ?</h2>
-          <a className="b b-d" href={mail}>Proposer un défi</a>
+          <a className="b b-d" href={mail}>Je m’inscris{fleche}</a>
         </div>
       </section>
     </div>
