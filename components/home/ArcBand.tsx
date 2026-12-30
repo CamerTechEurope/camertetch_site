@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { FACES } from "@/lib/home";
 import { reduced, useDrag, useFrame } from "./hooks";
 
@@ -11,8 +11,7 @@ import { reduced, useDrag, useFrame } from "./hooks";
 const PAS = Math.PI / 5, LIMITE = 2.32;
 
 export default function ArcBand() {
-  const box = useRef<HTMLDivElement>(null), off = useRef(0), vel = useRef(0), pause = useRef(false), draw = useRef<((t: number, dt: number) => void) | null>(null), rayon = useRef(200);
-  const [paused, setPaused] = useState(false);
+  const box = useRef<HTMLDivElement>(null), off = useRef(0), vel = useRef(0), draw = useRef<((t: number, dt: number) => void) | null>(null), rayon = useRef(200);
   useDrag(box, (dx) => { const d = dx / (rayon.current * 1.25); off.current += d; vel.current = reduced() ? 0 : d; if (reduced()) draw.current?.(0, 0); });
   useFrame(box, () => {
     const el = box.current!, items = [...el.querySelectorAll<HTMLElement>(".arc-i")], turn = items.length * PAS, souris = window.matchMedia("(hover: hover)").matches;
@@ -23,7 +22,7 @@ export default function ArcBand() {
       if (!el.dataset.drag) {
         off.current += vel.current;
         vel.current *= 0.93;
-        if (!pause.current && !(souris && el.matches(":hover"))) off.current -= dt * 0.00011;
+        if (!(souris && el.matches(":hover"))) off.current -= dt * 0.00011;
       }
       // Écran large et bas : l’anneau n’atteint pas les bords, on s’arrête avant les photos vues de profil.
       const fin = w >= 640 && R < w * 0.17 ? 1.95 : LIMITE;
@@ -39,7 +38,6 @@ export default function ArcBand() {
       });
     });
   });
-  const bascule = () => { pause.current = !paused; setPaused(!paused); window.dispatchEvent(new CustomEvent("ct-pause", { detail: !paused })); };
   return (
     <div className="arc" ref={box}>
       <div className="arc-t" aria-hidden="true">
@@ -47,9 +45,6 @@ export default function ArcBand() {
           <div className="arc-i" key={f}><Image src={`/images/${f}.jpg`} alt="" width={640} height={800} sizes="(max-width: 640px) 45vw, 480px" draggable={false} loading="eager" /></div>
         ))}
       </div>
-      <button type="button" className="arc-p" data-on={paused} aria-label={paused ? "Relancer les animations du bandeau et du titre" : "Mettre en pause le bandeau et le titre"} onPointerDown={(e) => e.stopPropagation()} onClick={bascule}>
-        <svg viewBox="0 0 12 12" aria-hidden="true"><path d={paused ? "M3 1h2v10H3zM5 2h2v8H5zM7 4h2v4H7z" : "M2 1h3v10H2zM7 1h3v10H7z"} fill="currentColor" /></svg>
-      </button>
     </div>
   );
 }

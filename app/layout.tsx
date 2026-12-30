@@ -4,6 +4,7 @@ import "./globals.css";
 import "./home.css";
 import "./pages.css";
 import Trames from "@/components/home/Trames";
+import Ariane from "@/components/home/Ariane";
 import HomeNav from "@/components/home/HomeNav";
 import HomeFooter from "@/components/home/HomeFooter";
 
@@ -63,7 +64,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="fr" data-theme="light">
       <body className={`${bricolage.variable} ${dmSans.variable}`}>
         <HomeNav />
-        <main id="contenu">{children}</main>
+        <main id="contenu"><Ariane />{children}</main>
         <HomeFooter />
         <Trames />
       </body>

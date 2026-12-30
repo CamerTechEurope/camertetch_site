@@ -1,111 +1,44 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { VITRINE, type Carte, type Photo } from "@/lib/vitrine";
+import { useEffect, useState } from "react";
+import { CONNECT_DAY } from "@/lib/home";
 import Compte, { jour } from "./Compte";
-import { composer } from "./composer";
-import { fit, noise, reduced } from "./hooks";
-import { Pix } from "./marks";
-import PixelText from "./PixelText";
+import { reduced } from "./hooks";
 
-const DUREE = 7000, VOILE = 760;
-const COULEURS = { g: "#00755D", y: "#F6CD12", r: "#C81127", m: "#CFE7DE", d: "#004434" };
-const rien = () => () => {};
-const auj = () => jour(new Date());
+/** Les trois rendez-vous à venir. Chacun a son logo en bannière et une photo de groupe. */
+const SUJETS = [
+  { id: "connect", nom: "CamerTech Connect, deuxième édition", quand: "17 avril 2027, Paris", href: "/camertech-connect/edition-2", logo: "/brand/connect-2.svg", photo: "vie/connect-salle", pos: "50% 60%" },
+  { id: "challenge", nom: "Challenge CamerTech, le hackathon", quand: "Mars 2027, 72 heures", href: "/challenge", logo: "/brand/challenge.png", photo: "connect/04", pos: "50% 40%" },
+  { id: "masterclass", nom: "Les masterclass", quand: "Au moins une par mois, en ligne", href: "/masterclass", logo: "/brand/masterclass.jpg", photo: "vie/afterwork-groupe", pos: "50% 65%" },
+];
 
-/** Vitrine : le titre et les cartes changent ensemble. Connect et le hackathon reviennent à chaque tour. */
+/** La grande carte change toute seule ; elle s’arrête sous la souris ou au clavier. */
 export default function Vitrine() {
-  const jourJ = useSyncExternalStore(rien, auj, () => 0);
-  const S = VITRINE.filter((s) => !s.jusqua || jour(new Date(s.jusqua)) >= jourJ);
-  const ordre = S.slice(2).flatMap((_, k) => [0, 1, k + 2]);
-  const [vu, setVu] = useState(0), [rang, setRang] = useState(0), [stop, setStop] = useState(false), [survol, setSurvol] = useState(false), [visible, setVisible] = useState(false);
-  const zone = useRef<HTMLElement>(null), titre = useRef<HTMLHeadingElement>(null), bento = useRef<HTMLDivElement>(null), avant = useRef(0);
-  const cible = (ordre[rang % ordre.length] ?? 0) % S.length;
-
+  const [tour, setTour] = useState(0), [arret, setArret] = useState(false);
   useEffect(() => {
-    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0.25 });
-    io.observe(zone.current!);
-    return () => io.disconnect();
-  }, []);
-  useEffect(() => {
-    if (stop || survol || !visible || reduced()) return;
-    const t = setTimeout(() => setRang((r) => r + 1), DUREE);
-    return () => clearTimeout(t);
-  }, [rang, stop, survol, visible]);
-
-  // Les carreaux couvrent les cartes, le contenu change dessous, puis ils s’effacent.
-  useEffect(() => {
-    if (cible === avant.current) return;
-    avant.current = cible;
-    if (reduced()) { const f = requestAnimationFrame(() => setVu(cible)); return () => cancelAnimationFrame(f); }
-    const c = bento.current!.querySelector<HTMLCanvasElement>(":scope > canvas")!, { x, w, h } = fit(c), b = c.getBoundingClientRect();
-    const g = w < 500 ? 13 : 18, tons = [COULEURS.y, COULEURS.g, COULEURS.r, COULEURS.d, COULEURS.m, COULEURS.g];
-    const T = [...bento.current!.querySelectorAll<HTMLElement>(".vi-c")].map((e, i) => { const q = e.getBoundingClientRect(); return { x: q.left - b.left, y: q.top - b.top, w: q.width, h: q.height, c: tons[(i + cible) % 6], r: (i * 0.37) % 1 }; });
-    let raf = 0, change = false;
-    const t0 = performance.now();
-    const pas = (t: number) => {
-      const u = (t - t0) / VOILE;
-      if (u >= 0.5 && !change) { change = true; setVu(cible); }
-      x.clearRect(0, 0, w, h);
-      if (u >= 1) return;
-      for (const q of T) {
-        x.save(); x.beginPath(); x.roundRect(q.x, q.y, q.w, q.h, 22); x.clip(); x.fillStyle = q.c;
-        for (let j = 0; j * g < q.h; j++) for (let i = 0; i * g < q.w; i++) {
-          const n = noise(i + q.r * 50, j) * 0.6 + ((i * g) / q.w) * 0.25 + q.r * 0.15;
-          const on = u < 0.5 ? Math.min(1, Math.max(0, (u * 2 - n * 0.75) / 0.25)) : Math.min(1, Math.max(0, 1 - ((u - 0.5) * 2 - n * 0.75) / 0.25));
-          if (on) { const z = g * (0.3 + 0.7 * on) + (on === 1 ? 0.6 : 0); x.fillRect(q.x + i * g + (g - z) / 2, q.y + j * g + (g - z) / 2, z, z); }
-        }
-        x.restore();
-      }
-      raf = requestAnimationFrame(pas);
-    };
-    raf = requestAnimationFrame(pas);
-    return () => { cancelAnimationFrame(raf); if (!change) setVu(cible); x.clearRect(0, 0, w, h); };
-  }, [cible]);
-
-  useEffect(() => composer(titre.current!, "#06231B", ["#F6CD12", "#00B59F"]), [cible]);
-
-  const s = S[vu] ?? S[0], a = S[cible], va = (n: number) => { setRang(n < 2 ? n : (n - 2) * 3 + 2); };
+    if (arret || reduced()) return;
+    const t = setInterval(() => setTour((n) => n + 1), 6000);
+    return () => clearInterval(t);
+  }, [arret]);
+  const liste = SUJETS.filter((s) => s.id !== "connect" || jour(new Date()) <= jour(new Date(CONNECT_DAY)));
   return (
-    <section className="wrap vi" ref={zone} aria-labelledby="vi-h" onPointerEnter={(e) => { if (e.pointerType === "mouse") setSurvol(true); }} onPointerLeave={() => setSurvol(false)} onFocus={(e) => { if ((e.target as HTMLElement).matches(":focus-visible")) setSurvol(true); }} onBlur={() => setSurvol(false)}>
-      <h2 className="vh" id="vi-h">À la une</h2>
-      <div className="vi-t">
-        <div className="vi-o" role="group" aria-label="Choisir ce qui est mis en avant">
-          {S.map((q, n) => <button key={q.onglet} type="button" aria-pressed={n === cible} onClick={() => { va(n); setStop(true); }}>{q.onglet}{n === cible && <i key={rang} data-court={!stop && !survol && visible} aria-hidden="true" />}</button>)}
-        </div>
-        <h3 className="acc" ref={titre}>
-          {S.map((q, n) => <span key={q.onglet} className="acc-l" data-on={n === cible} aria-hidden={n !== cible}>{q.titre.split(" ").map((m, k) => <span key={k}>{m} </span>)}</span>)}
-          <canvas aria-hidden="true" />
-        </h3>
-        <p key={cible}>{a.ligne}</p>
-        <div className="vi-b">
-          <Link className="b b-d vi-l" href={a.href}>{a.lien}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg></Link>
-          <button type="button" className="vi-p" aria-label={stop ? "Relancer le défilé" : "Arrêter le défilé"} onClick={() => setStop(!stop)}><svg viewBox="0 0 12 12" aria-hidden="true"><path d={stop ? "M3 1.5v9l7-4.5z" : "M3 1.5h2v9H3zM7 1.5h2v9H7z"} fill="currentColor" /></svg></button>
-        </div>
-      </div>
-      <div className="vi-g" ref={bento}>
-        <Vue p={s.photos[0]} c="a" /><Bloc k={s.cartes[0]} c="b" /><Vue p={s.photos[2]} c="c" />
-        <Bloc k={s.cartes[1]} c="d" /><Vue p={s.photos[1]} c="e" /><Bloc k={s.cartes[2]} c="f" />
-        <canvas aria-hidden="true" />
+    <section className="wrap av" aria-labelledby="av-t" onPointerEnter={(e) => e.pointerType === "mouse" && setArret(true)} onPointerLeave={() => setArret(false)} onFocus={() => setArret(true)} onBlur={() => setArret(false)}>
+      <h2 id="av-t">À venir</h2>
+      <div className="av-g">
+        {liste.map((s, i) => {
+          const rang = (i - (tour % liste.length) + liste.length) % liste.length;
+          return (
+            <Link key={s.id} href={s.href} className={`av-c av-${s.id}`} data-rang={rang} style={{ order: rang }}>
+              <span className="av-l"><Image src={s.logo} alt={s.nom} width={600} height={200} unoptimized /></span>
+              <span className="av-p">
+                <Image src={`/images/${s.photo}.jpg`} alt="" fill sizes="(max-width: 900px) 92vw, 800px" style={{ objectPosition: s.pos }} />
+                <span className="av-q"><b>{s.quand}</b>{s.id === "connect" && <Compte />}</span>
+              </span>
+            </Link>
+          );
+        })}
       </div>
     </section>
   );
 }
-
-const Vue = ({ p, c }: { p: Photo; c: string }) => (
-  <figure className={`vi-c vi-${c}`}>
-    <Image key={p.src} src={p.src.startsWith("../") ? `${p.src.slice(2)}.jpg` : `/images/${p.src}.jpg`} alt="" fill sizes="(max-width: 900px) 46vw, 280px" style={{ objectPosition: p.pos ?? "50% 25%", ...(p.entier && { objectFit: "contain", objectPosition: "50% 50%", background: "#00755D" }) }} />
-    {p.nom && <figcaption><b>{p.nom}</b>{p.role}</figcaption>}
-  </figure>
-);
-
-const Bloc = ({ k, c }: { k: Carte; c: string }) => (
-  <div className={`vi-c vi-${c} pc-${k.ton}`} data-trame>
-    {k.icone && <Pix i={k.icone} />}
-    {k.pixels && <PixelText key={k.pixels} className="vi-px" lines={[k.pixels]} ink="#ffffff" dust="#E8465A" />}
-    {k.gros && <strong>{k.gros}</strong>}
-    <span>{k.texte}</span>
-    {k.compte && <Compte />}
-  </div>
-);

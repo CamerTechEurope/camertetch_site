@@ -30,6 +30,9 @@ export default function Page() {
         </div>
         <Carte />
       </section>
+      <dl className="fi wrap">
+        {[{ n: "2 500+", l: "membres" }, { n: "1 700+", l: "participants cumulés" }, { n: "16", l: "masterclass en 2026" }, { n: "20+", l: "bénévoles" }].map((f) => <div key={f.l}><dt>{f.l}</dt><dd>{f.n}</dd></div>)}
+      </dl>
       <section className="wrap" aria-labelledby="fa-t">
         <h2 id="fa-t">Ce qui nous porte</h2>
         <div className="ver">{FAIRE.map((f) => <div key={f.t} className={`pc-${f.c}`}><h3>{f.t}</h3><p>{f.x}</p></div>)}</div>
@@ -40,7 +43,7 @@ export default function Page() {
       </section>
       <section className="wrap" aria-labelledby="su-t">
         <div className="e1">
-          <div className="e1-x"><h2 id="su-t">Une association, des bénévoles</h2><p>Association loi 1901, plus de 20 bénévoles.</p><Link className="go" href="/mentions-legales">Informations légales</Link></div>
+          <div className="e1-x"><h2 id="su-t">Une association, des bénévoles</h2><p>Association loi 1901, plus de 20 bénévoles.</p><div className="row"><Link className="b b-d" href="/benevole">Devenir bénévole</Link></div><Link className="go" href="/mentions-legales">Informations légales</Link></div>
           <div className="bin"><Image src="/images/community/photo-groupe.jpg" alt="Des membres de la communauté réunis" fill sizes="(max-width: 900px) 92vw, 640px" /></div>
         </div>
       </section>

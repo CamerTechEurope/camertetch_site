@@ -43,7 +43,7 @@ export default function Page() {
           <span className="ec-a ec-v" aria-hidden="true">{["jonathan", "marie-ange", "stephane", "andre", "brayan"].map((m) => <Image key={m} src={`/images/masterclass/${m}.jpg`} alt="" width={300} height={365} sizes="180px" />)}</span>
         </Link>
         <Link href="/challenge" className="ec pc-y" data-trame>
-          <span className="ec-e">Hackathon, saison 1</span><h2>Le Challenge</h2><p>Finale en direct à Connect</p>
+          <span className="ec-e">Hackathon, mars 2027</span><h2>Le Challenge</h2><p>Finale en direct à Connect</p>
           <span className="ec-a ec-h" aria-hidden="true"><PixelText lines={["72H"]} ink="#ffffff" dust="#E8465A" /></span>
         </Link>
         <Link href="/media" className="ec pc-r" data-trame>

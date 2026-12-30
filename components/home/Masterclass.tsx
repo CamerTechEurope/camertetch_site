@@ -4,9 +4,9 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { EVENT_EMAIL, JOIN_URL } from "@/lib/home";
 import { MASTERCLASS, type Domaine } from "@/lib/contenu";
-import Ciel from "./Ciel";
 import Defile from "./Defile";
 import { reduced, useDrag, useFrame } from "./hooks";
+import Mosaic from "./Mosaic";
 
 /** Ordre de la ronde : une affiche claire, une affiche sombre, pour que chacune se détache de sa voisine. */
 const SOMBRES = ["stephane", "theophane", "brayan", "sidney", "jonathan", "william"];
@@ -56,8 +56,8 @@ export default function Masterclass() {
   const f = fiche === null ? null : MASTERCLASS[fiche];
   return (
     <>
-      <section className="cie">
-        <Ciel />
+      <section className="cie" data-mosaique>
+        <Mosaic motif="son" ton="clair" />
         <div className="cie-t">
           <h1 data-calme>Un expert, un&nbsp;thème, <span>vos&nbsp;questions.</span></h1>
           <p data-calme>Chaque mois, un professionnel transmet son métier. En ligne.</p>

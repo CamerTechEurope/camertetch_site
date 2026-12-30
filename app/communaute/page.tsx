@@ -26,6 +26,7 @@ export default function Page() {
       <section className="wrap" aria-labelledby="po-t">
         <h2 id="po-t">Ce que vous y trouverez</h2>
         <div className="qt qt-3">{POUR.map((p) => <div key={p.t}><Pix i={p.i} /><h3>{p.t}</h3><p>{p.x}</p></div>)}</div>
+        <p className="suite"><Link className="b b-d" href="/benevole">Devenir bénévole</Link></p>
       </section>
       <section className="wrap" aria-labelledby="vi-t">
         <Link className="amb-l pc-y" data-trame href="/ambassadeurs">

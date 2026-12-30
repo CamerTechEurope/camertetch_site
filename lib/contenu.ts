@@ -82,12 +82,12 @@ export const APPORTS: { titre: string; texte: string; icone: Icone }[] = [
 export const PARTENAIRES: { nom: string; logo: string; w: number; h: number; url?: string }[] = [
   { nom: "Pilink", logo: "pilink.svg", w: 200, h: 100, url: "https://pi-link.fr" },
   { nom: "ESMES", logo: "esmes.png", w: 360, h: 360, url: "https://esmes-lyon.com" },
-  { nom: "Yankap", logo: "yankap.svg", w: 579, h: 167 },
-  { nom: "Shwîter", logo: "shwiter.svg", w: 749, h: 171 },
+  { nom: "Yankap", logo: "yankap.svg", w: 579, h: 167, url: "https://yankap.com" },
+  { nom: "Shwîter", logo: "shwiter.svg", w: 749, h: 171, url: "https://shwiter.com" },
   { nom: "Kanora", logo: "kanora.svg", w: 1566, h: 580 },
   { nom: "Charis Data Consulting", logo: "charis.svg", w: 526, h: 314 },
   { nom: "Koala Agency", logo: "koala.svg", w: 1580, h: 650 },
-  { nom: "CamWonders", logo: "camwonders.svg", w: 1917, h: 346 },
+  { nom: "CamWonders", logo: "camwonders.svg", w: 1917, h: 346, url: "https://www.camwonders.com" },
   // Nom à confirmer par Lucien.
   { nom: "", logo: "symbole.png", w: 640, h: 520 },
 ];

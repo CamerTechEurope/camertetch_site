@@ -15,8 +15,8 @@ const mail = `mailto:${PARTNER_EMAIL}?subject=${encodeURIComponent("Challenge Ca
 export default function ChallengePage() {
   return (
     <div className="hx">
-      <Banniere motif="binaire" titre="Sous contrainte, l’Afrique invente." texte="Le hackathon filmé de Camer’Tech Europe."
-        avant={<Image className="he-logo" src="/brand/challenge.jpg" alt="Camer’Tech Challenge, saison 1" width={960} height={503} preload />}
+      <Banniere vert motif="binaire" className="ouv-ch" titre="Sous contrainte, l’Afrique invente." texte="Le hackathon filmé de Camer’Tech Europe, en mars 2027."
+        avant={<Image className="ch-logo" data-calme src="/brand/challenge.png" alt="Camer’Tech Challenge, saison 1" width={840} height={204} unoptimized preload />}
         actions={<><a className="b b-y" href={mail}>Proposer un défi</a><a className="b b-o" href={JOIN_URL} target="_blank" rel="noreferrer">Suivre la saison</a></>}>
         <dl className="fi">
           <div><dt>talents africains</dt><dd>20</dd></div>

@@ -5,6 +5,9 @@ export const CONTACT_EMAIL = "contact@camertecheurope.org";
 
 export const EVENT_EMAIL = "evenements.camertecheurope@camertecheurope.org";
 export const TIKTOK = "https://www.tiktok.com/@camertech_europe1";
+/** À remplacer par le lien du formulaire bénévole dès que Lucien l’envoie. */
+export const BENEVOLE_URL = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Devenir bénévole")}`;
+
 export const LINKEDIN = "https://www.linkedin.com/company/camertecheurope/";
 
 export const NAV = [
@@ -33,7 +36,7 @@ export const FIGURES = [
 ];
 
 /** Bandeau d’ouverture : la communauté, ses intervenants et la première édition de Connect. */
-export const FACES = ["faces/elong", "faces/groupe-1", "portraits/marie-ange", "faces/intervenant", "portraits/theophane", "faces/etoundi", "faces/public-1", "portraits/duplex", "faces/remise", "faces/edson", "portraits/yannick", "faces/afterwork-2", "faces/abanda", "portraits/brayan", "faces/salle-1", "faces/elanga", "portraits/etincelle", "faces/yepmo", "faces/afterwork-1", "portraits/steve", "portraits/andre", "portraits/ismael", "faces/public-2", "portraits/jonathan"];
+export const FACES = ["faces/elong", "faces/groupe-1", "portraits/marie-ange", "faces/intervenant", "portraits/theophane", "faces/etoundi", "faces/public-1", "portraits/duplex", "faces/remise", "faces/edson", "portraits/yannick", "vie/afterwork-groupe", "faces/abanda", "portraits/brayan", "vie/connect-salle", "faces/elanga", "portraits/etincelle", "faces/yepmo", "vie/vivatech", "portraits/steve", "portraits/andre", "portraits/ismael", "faces/public-2", "portraits/jonathan"];
 
 /** Le jour de CamerTech Connect 2. */
 export const CONNECT_DAY = "2027-04-17T09:00:00+02:00";

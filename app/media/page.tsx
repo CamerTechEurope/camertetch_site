@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <div className="hx">
-      <Banniere motif="signal" className="ouv-f" plein titre="Des débats sans langue de bois." texte="Camer’Tech Talk, en direct chaque dimanche sur TikTok."
+      <Banniere className="ouv-f" plein titre="Des débats sans langue de bois." texte="Camer’Tech Talk, en direct chaque dimanche sur TikTok."
         actions={<><a className="b b-y" href={TIKTOK} target="_blank" rel="noreferrer">Suivre le direct</a><a className="b b-o" href={LINKEDIN} target="_blank" rel="noreferrer">LinkedIn</a></>}>
         <div className="fil" tabIndex={0} role="group" aria-label="Affiches des débats, à faire défiler">
           <div className="fil-in">

@@ -21,6 +21,7 @@ export default function HomeFooter() {
           <h3>Le site</h3>
           {NAV.map((n) => <Link key={n.href} href={n.href}>{n.label}</Link>)}
           <Link href="/ambassadeurs">Ambassadeurs</Link>
+          <Link href="/benevole">Devenir bénévole</Link>
         </div>
         <div className="hf-c">
           <h3>Nous suivre</h3>

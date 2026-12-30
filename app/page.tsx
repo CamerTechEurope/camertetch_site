@@ -30,7 +30,7 @@ export default function HomePage() {
       </div>
 
       <Vitrine />
-      <Logos lignes={1} titre="Nos partenaires" lien />
+      <Logos titre="Nos partenaires" lien />
     </div>
   );
 }
